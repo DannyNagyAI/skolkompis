@@ -1,0 +1,11 @@
+node_modules/
+dist/
+vercel/public/
+Skolkompis.html
+Pip-efter-skolan.pdf
+*.zip
+__pycache__/
+.env
+.env.*
+.vercel/
+.DS_Store

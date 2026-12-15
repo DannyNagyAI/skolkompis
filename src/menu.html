@@ -1,0 +1,42 @@
+<section id="cover" hidden>
+ <a class="wordmark" href="https://skolkompis.org/" target="_blank" rel="noreferrer">skolkompis<span>.</span>org</a>
+ <div id="brand">
+  <div class="hello">Hej, jag är</div><h1>Pip<span aria-hidden="true">!</span></h1>
+  <div class="subtitle">Vi övar på att vara kompisar.</div>
+ </div>
+ <nav id="launch" aria-label="Välj hur du vill spela">
+  <button id="missions"><span class="list-icon" aria-hidden="true"></span>Pips uppdrag</button>
+  <button id="storyStart"><span class="play-icon"></span>Rasten med Pip</button>
+  <button id="playground"><span class="ball-icon">✦</span>Lek på skolgården</button>
+  <button id="classroom"><span class="pencil-icon"></span>Bråk i bildsalen</button>
+  <div class="minor"><button id="pips">Pips knep</button><button id="teacher"><span class="book-icon"></span>För klassen</button></div>
+ </nav>
+ <a class="danne" href="https://dannenagy.com/" target="_blank" rel="noreferrer">Ett projekt av <b>Danne</b></a>
+</section>
+<section id="movie" hidden aria-label="Samma rast, två perspektiv">
+ <button class="home-button paper" aria-label="Till spelmenyn">‹ &nbsp; Meny</button>
+ <div id="movieCard">
+  <div class="caption-top"><b id="whose"></b><span>10.14 · Vid bänken</span><button class="listen" id="listenMovie" data-label="Lyssna">Lyssna</button></div>
+  <p id="subtitle" aria-live="polite"></p>
+  <div class="timeline">
+    <button id="repeat" aria-label="Se om scenen">↺</button>
+    <input id="scrub" aria-label="Spola i scenen" type="range" min="0" max="5" step=".01" value="0">
+    <button id="freeze" aria-label="Pausa scenen">Ⅱ</button>
+  </div>
+  <div class="movie-buttons">
+    <button id="swap"></button>
+    <button id="beMaja" hidden>Spela som Maja ›</button>
+  </div>
+ </div>
+</section>
+<div id="safeBar">
+ <button id="voiceToggle" aria-pressed="false"><svg aria-hidden="true"><use href="#voiceIcon"/></svg><span>Spela med tal</span><b>Läs upp</b></button>
+ <button id="realHelp"><span aria-hidden="true">♥</span> Jag behöver hjälp</button>
+</div>
+<dialog id="safe" aria-labelledby="safeTitle">
+ <article>
+  <div class="safeActions"><button id="goBack">‹ Tillbaka</button><button id="large">Större text</button><button id="closeHelp" aria-label="Stäng hjälpen">×</button></div>
+  <div id="safeView"></div>
+ </article>
+</dialog>
+<div id="voiceNotice" role="status" hidden></div>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#85d6ff">
+<link rel="icon" href="data:,">
+<title>Pip på Solskolan · skolkompis.org</title>
+<style>STYLE</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="cherry" x2="0.35" y2="1"><stop stop-color="#ff8893"/><stop offset="1" stop-color="#ff375f"/></linearGradient>
+ <linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ffeb60"/><stop offset="1" stop-color="#ffae11"/></linearGradient>
+ <symbol id="heart" viewBox="0 0 56 56">
+ <path d="M28 52Q1 35 2 19C3 3 21 3 28 13C38 1 54 7 54 20Q55 34 28 52Z" fill="#d82451"/>
+ <path d="M28 48C9 35 2 27 3 17C4 4 21 2 28 14C37 1 53 5 53 18Q54 31 28 48Z" fill="url(#cherry)"/>
+ <path d="M10 19Q11 12 18 12" stroke="#ffe0db" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="star" viewBox="0 0 56 56"><path id="st" d="M24 6Q28 -1 32 6L38 17L50 19Q57 20 52 26L43 35L45 47Q46 54 39 51L28 45L17 51Q10 54 11 47L13 35L4 26Q-1 20 6 19L18 17Z" fill="url(#sun)" stroke="#ee8d0b" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 18L27 8" stroke="#fff8b6" stroke-width="3.6" stroke-linecap="round"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="voiceIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h3l5-4q2-1 2 1v14q0 2-2 1l-5-4H3q-1 0-1-2v-4q0-2 1-2Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="againIcon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" d="M4.6 9.5a8.2 8.2 0 1 1 .8 7.6M4 3.8v6.4h6.4"/></symbol>
+ <symbol id="audio" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h3l5-4q2-1 2 1v14q0 2-2 1l-5-4H3q-1 0-1-2v-4q0-2 1-2Z"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="on" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></g></symbol>
+ <symbol id="pauseIcon" viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="2.5"/><rect x="14" y="3" width="6" height="18" rx="2.5"/></symbol>
+ <symbol id="mouse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="1.5" width="14" height="21" rx="7"/><path d="M12 6V10"/></g></symbol>
+ <symbol id="jump" viewBox="0 0 32 32"><path d="M5 16 16 5l11 11M16 6v20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="3"/></symbol>
+</defs></svg>
+<canvas id="world" aria-label="Skolkompis, ett 3D-spel på Solskolans skolgård"></canvas>
+<main id="hud">
+ <header>
+ <button id="quest" class="paper" aria-label="Visa rastens uppdrag">
+  <svg class="heart"><use href="#heart"/></svg>
+  <div><small id="count"></small><strong id="objective"></strong></div>
+  <svg class="ar"><use href="#arrow"/></svg>
+ </button>
+ <div id="right">
+  <button id="progress" class="paper" aria-label="Visa XP och belöning">
+   <svg class="star"><use href="#star"/></svg>
+   <div><b id="xp"></b> <span>XP</span><div class="track"><div id="fill"></div></div></div>
+  </button>
+  <button class="paper round" id="sound" aria-label="Stäng av ljudeffekter"><svg><use href="#audio"/></svg></button>
+  <button class="paper round" id="pause" aria-label="Pausa"><svg><use href="#pauseIcon"/></svg></button>
+ </div>
+ </header>
+ <button id="mark" aria-label="Spring till uppdraget"><span>!</span></button>
+ <div id="pad"><i></i></div>
+ <button id="leap" aria-label="Hoppa"><svg><use href="#jump"/></svg></button>
+ <div id="keys">
+  <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Spring</span>
+  <span><kbd>Mellanslag</kbd> Hoppa</span>
+  <span><kbd>E</kbd> Interagera</span>
+  <span><svg><use href="#mouse"/></svg> Dra för att se dig om</span>
+ </div>
+ <button class="paper" id="act" hidden></button>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="heading"><article id="content"></article></dialog>
+<div id="start"><svg class="heart"><use href="#heart"/></svg>Skolkompis<small>Laddar skolgården …</small><a id="retry" hidden href="?mode=lite">Starta i lätt läge</a><noscript><small>Öppna spelet i Safari eller Chrome med JavaScript påslaget.</small></noscript></div>
+<script>
+window.pipRetry=function(){
+ const start=document.getElementById('start')
+ if(!start)return
+ const retry=document.getElementById('retry')
+ start.querySelector('small').textContent='Det tar lite tid att starta spelet.'
+ if(new URLSearchParams(location.search).get('mode')==='lite'){
+   retry.href='?mode=lite&retry='+Date.now()
+   retry.textContent='Försök igen'
+ }
+ retry.hidden=false
+}
+window.addEventListener('error',window.pipRetry)
+setTimeout(window.pipRetry,7000)
+</script>
+<script>SCRIPT</script>
+<!-- LICENSES -->
+</body></html>

@@ -1,0 +1,19 @@
+{
+  "name": "skolkompis",
+  "version": "1.0.0",
+  "description": "Pip på Solskolan · skolkompis.org",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "python -m http.server 3000 --directory dist --bind 0.0.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/fredoka": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.175.0"
+  },
+  "private": true
+}

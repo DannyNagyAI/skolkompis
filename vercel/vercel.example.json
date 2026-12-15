@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/pip",
+      "destination": "/pip/index.html"
+    },
+    {
+      "source": "/pip/for-skolor",
+      "destination": "/pip/for-skolor/index.html"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+const {chromium}=require('playwright')
+;(async()=>{
+let t=Date.now(),log=(...a)=>console.log((Date.now()-t)/1000,...a)
+const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox','--disable-dev-shm-usage',...(process.env.NOGPU?['--disable-webgl']:[])]})
+try{
+const p=await b.newPage({viewport:{width:390,height:790},hasTouch:true,isMobile:true})
+p.on('pageerror',e=>log(e.message.slice(0,200)))
+p.on('console',m=>{if(m.type()!=='log')log(m.text().slice(0,150))})
+await p.goto('http://127.0.0.1:3000/'+(process.argv[2]||''),{timeout:50000,waitUntil:'domcontentloaded'})
+log('dom',await p.locator("body").innerText().then(x=>x.slice(0,180)))
+await p.screenshot({path:'/tmp/test-home.jpg'})
+await p.locator('#playground').tap({timeout:20000})
+log('tapped')
+await p.locator('#mark').tap({timeout:20000})
+log('moving')
+await p.waitForFunction(()=>!document.querySelector('#act').hidden&&document.querySelector('#act').innerText.includes('Maja'),null,{timeout:25000,polling:150})
+log('arrived')
+await p.screenshot({path:'/tmp/pip-' + (process.env.CASE||'test')+'.jpg'})
+await p.locator('#act').tap({timeout:15000})
+log('dialog',await p.locator('#heading').innerText());await p.screenshot({path:'/tmp/test-maja.jpg'})
+}finally{await b.close()}
+})().catch(err=>{console.error(err.message.slice(0,500));process.exit(1)})
