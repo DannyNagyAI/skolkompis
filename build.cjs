@@ -21,7 +21,7 @@ fs.writeFileSync('Skolkompis.html',html(available,art,'<script>'+js+'</script>')
 const index={},packs=[{}]
 let bytes=0
 for(const [line,clip] of Object.entries(available)){
- if(line.startsWith('Hej, jag är Pip!')||line.startsWith('Välj Pips uppdrag så')){index[line]=clip;continue}
+ if(line.startsWith('Hej, jag är Pip!')){index[line]=clip;continue}
  if(bytes+clip.length>870000){packs.push({});bytes=0}
  index[line]=packs.length-1
  packs.at(-1)[line]=clip

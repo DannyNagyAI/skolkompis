@@ -35,7 +35,6 @@ export function pipPractice({$,say,panel,showPip,home,play}){
   const item=practices[i]
   function finish(){
     done.add(i)
-    $('pips').textContent='Pips knep '+done.size+'/3'
     say('Prova utanför spelet',item.take,[
      [i===0?'Till rasten':i===1?'Till bildsalen':'Hjälp Malin',()=>play(i)],
      ['Välj ett annat knep',menu],
@@ -56,6 +55,5 @@ export function pipPractice({$,say,panel,showPip,home,play}){
    ['Till spelmenyn',home]
   ])
  }
- $('pips').onclick=menu
- return learn
+ return {learn,menu,get progress(){return done.size}}
 }

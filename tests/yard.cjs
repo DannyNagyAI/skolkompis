@@ -49,6 +49,7 @@ const esbuild=require('esbuild')
  const str=fs.readFileSync('Skolkompis.html','utf8').replace(/<script>\(\(\)=>[\s\S]+<\/script>/,()=>'<script>window.requestAnimationFrame=()=>{};'+js+'</script>')
  await page.route('http://127.0.0.1:3000/**',r=>r.fulfill({contentType:'text/html',body:str}))
  await page.goto('http://127.0.0.1:3000/?mode=3d')
+ await page.evaluate(()=>document.getElementById('missions').click())
  await page.evaluate(()=>document.getElementById('playground').click())
  if(process.env.PIP_SHOTS){
   for(const [name,...args] of [['overview',0,7,0,true],['track',-9.75,14.6,Math.PI/2],['sand',-17,3.8,-.81],['corner',30,28,-.35],['start',0,7,0]]){

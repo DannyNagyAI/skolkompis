@@ -24,8 +24,8 @@ Några ropar elaka saker efter mig varje rast. Nu är jag rädd. Kan du hämta K
 ”Jag ska säga åt dem själv!”
 Jag vill hjälpa till direkt. Men det kan bli otryggt. Jag går till en vuxen som kan hjälpa Malin.
 Jag vill inte gå tillbaka till planen …
-Pip frågar ”Vill du berätta? Jag lyssnar.”
-Pip frågar ”Vill du gå en sväng med mig?”
+Vill du berätta? Jag lyssnar.
+Vill du gå en sväng med mig?
 Jag vill helst vara kvar här. Kan du lyssna en stund?
 ”Ja, jag stannar här.”
 Kim · rastvärd
@@ -50,7 +50,7 @@ Tack, Pip. Jag vill gärna prata själv med Kim nu.
 Ja tack. Jag kan komma till dig när jag är klar.
 Jag väntar vid gungorna
 Malin, det är inte ditt fel. Vi går undan och pratar. Jag ska se till att det slutar och kolla hur du har det nästa rast.
-Pip frågar ”Vill du att jag stannar?”
+Vill du att jag stannar?
 Vänta på svaret
 Jag ropade ”Häng med!” till Lo och sprang iväg. Oj! Jag glömde att vänta. Nu går jag tillbaka. Vad kan jag säga?
 ”Vill du vara med, Lo?” Sedan väntar jag.
@@ -170,7 +170,7 @@ Vad hörde Leo?
 Prata om figurerna. Barn får passa och behöver aldrig berätta något privat inför klassen.
 1. Titta · 3 min Se Leos sida och pausa. Vad såg han? Vad gissade han? Byt till Maja. Vad fick ni veta nu?
 2. Om orden fastnar · 3 min Spela som Maja och gå till Kim. Visa hur Maja kan be om hjälp utan att prata. Vilka vuxna finns på er skola?
-3. Vem får rita? · 4 min Gå till spelmenyn och välj Bråk i bildsalen. Lyssna på Noor och Liv. Vad kan Pip fråga innan någon ritar på bilden?
+3. Vem får rita? · 4 min Välj Pips uppdrag och sedan Bråk i bildsalen. Lyssna på Noor och Liv. Vad kan Pip fråga innan någon ritar på bilden?
 Efter lektionen Erbjud enskilt samtal. Vuxna har ansvar för tryggheten. Följ skolans rutiner om ett barn behöver stöd.
 Hitta Kim
 Prata med Leo
@@ -348,7 +348,7 @@ Maja säger
 Liv säger
 Du kan lyssna på varje svar innan du väljer.
 Klicka på högtalaren för att lyssna igen.
-Malin gråter vid bänken. Tryck på utropstecknet så springer jag dit.
+Hej, jag är Pip! Malin ser ledsen ut. Tryck på Malin så går vi dit.
 Vem vill du lyssna på?
 Läs upp
 Lyssna på ett svar i taget.
@@ -360,7 +360,7 @@ Noor och Liv säger
 Läraren Kim säger
 Det är en vuxens ansvar att hjälpa till.
 Börja med Pips uppdrag, eller välj en annan lek.
-Välj Pips uppdrag så hjälper vi Malin tillsammans.
+Vad vill du säga?
 Du kan pausa när du vill.
 Jag vill höra igen.
 Det är okej att säga nej.

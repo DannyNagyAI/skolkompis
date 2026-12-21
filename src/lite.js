@@ -90,8 +90,9 @@ export function liteRenderer(canvas,state){
  }
  return {loaded,render,shadowMap:{},setPixelRatio(n){ratio=n},setSize(a,b){
   w=a;h=b;canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);previous=''
- },mark(o){
+  if(ready&&state().mode==='home')render()
+ },mark(o,height=1.97){
   const {x,y,k}=layout(state())
-  return [x+o.x*k,y+(.8*o.z-1.97)*k]
+  return [x+o.x*k,y+(.8*o.z-height)*k]
  }}
 }

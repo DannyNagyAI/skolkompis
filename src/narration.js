@@ -33,13 +33,12 @@ export function createReader($){
  audio.preload='auto'
  audio.preservesPitch=true
  const toggle=$('voiceToggle'),notice=$('voiceNotice')
- let run=null,automatic=false,rate=1,timeout
+ let run=null,automatic=true,rate=1,timeout
  const words=b=>b?.querySelector('.readLabel')
  function showToggle(){
   toggle.setAttribute('aria-pressed',String(automatic))
   toggle.setAttribute('aria-label',automatic?'Stäng av automatisk uppläsning':'Spela med uppläsning')
-  toggle.querySelector('span').textContent=automatic?'Tal på':'Spela med tal'
-  toggle.querySelector('b').textContent=automatic?'Tal på':'Läs upp'
+  toggle.querySelector('span').textContent=automatic?'Tal på':'Tal av'
  }
  function paint(r,state){
   const b=r.button
@@ -53,7 +52,7 @@ export function createReader($){
    b.setAttribute('aria-label',(state==='playing'?'Pausa':'Lyssna på')+' svar '+b.dataset.number)
    b.setAttribute('aria-pressed',String(state==='playing'))
   }else if(words(b)){
-   b.querySelector('.readIcon').innerHTML=state==='playing'?pause:play
+   b.querySelector('.readIcon').innerHTML=icon
    words(b).textContent=txt
   }else b.textContent=txt
  }
@@ -160,7 +159,7 @@ export function createReader($){
   }
   if(!cues.length)return
   const url=URL.createObjectURL(new Blob(buffers,{type:'audio/mpeg'}))
-  const r=run={button,cues,url,duration,options,track:button?.closest('.readerBar'),paused:false}
+  const r=run={button,cues,url,duration,options,track:button?.closest('.supportRow'),paused:false}
   audio.src=url
   audio.onended=()=>{if(run===r)stop('ended')}
   audio.onerror=()=>fail(r)
@@ -174,16 +173,30 @@ export function createReader($){
   const bar=document.createElement('div')
   bar.className='readerBar'
   bar.setAttribute('role','group');bar.setAttribute('aria-label','Uppläsning')
-  bar.innerHTML='<button class="readStory"><span class="readIcon">'+play+'</span><span class="readLabel">Lyssna</span></button>'+
-   '<button class="rewindVoice" aria-label="Läs från början">'+replay+'</button>'+
-   '<button class="voiceRate"></button><button class="voiceAuto" aria-label="Läs upp automatiskt"><i aria-hidden="true"></i>Automatiskt</button>'
+  bar.id='readerOptions';bar.hidden=true
+  bar.innerHTML='<button class="rewindVoice" aria-label="Läs från början">'+replay+'</button>'+
+   '<button class="voiceRate"></button><button class="voiceAuto" aria-label="Läs upp automatiskt"><i aria-hidden="true"></i>Tal</button>'+
+   '<button class="effects"><i aria-hidden="true"></i>Effekter</button>'
+  const read=document.createElement('button'),options=document.createElement('button')
+  read.className='readStory'
+  read.innerHTML='<span class="readIcon">'+speaker+'</span><span class="readLabel">Lyssna</span>'
+  options.className='options'
+  options.setAttribute('aria-label','Ljudinställningar')
+  options.setAttribute('aria-controls',bar.id)
+  options.setAttribute('aria-expanded','false')
+  options.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg>'
+  options.onclick=()=>{
+   bar.hidden=!bar.hidden
+   options.setAttribute('aria-expanded',String(!bar.hidden))
+  }
+  top.prepend(read,options)
   top.after(bar)
-  const read=bar.querySelector('.readStory'),speed=bar.querySelector('.voiceRate'),auto=bar.querySelector('.voiceAuto')
+  const speed=bar.querySelector('.voiceRate'),auto=bar.querySelector('.voiceAuto')
   const all=()=>{
    const entries=[]
    const name=heading.textContent
    if(!speech||!['Pip','Maja','Leo','Noor','Liv','Malin','Kim · rastvärd','Lo','Ali','Noor och Liv','Läraren Kim'].includes(name))entries.push(cue(heading))
-   for(const p of article.querySelectorAll(':scope > p:not(.audioError),:scope > .row')){
+   for(const p of article.querySelectorAll(':scope > p:not(.audioError),:scope > .row,:scope > .pickReply')){
     if(p.classList.contains('row')){
       const clone=p.cloneNode(true)
       clone.querySelectorAll('span,b').forEach(el=>el.remove())
@@ -233,13 +246,12 @@ export function createReader($){
   })
  }
  function welcome(){
-  start([cue($('brand'),'Hej, jag är Pip! Vi övar på att vara kompisar.'),
-   cue($('missions'),'Välj Pips uppdrag så hjälper vi Malin tillsammans.')],toggle,{restart:true})
+  start([cue($('brand'),'Hej, jag är Pip! Vi övar på att vara kompisar.')],toggle,{restart:true})
  }
  function objective(){
   if(!automatic||$('hud').hidden||$('safe').open||document.hidden)return
   const title=$('objective').textContent
-  const hint={'Hitta Malin':'Malin gråter vid bänken. Tryck på utropstecknet så springer jag dit.',
+  const hint={'Gå till Malin':'Hej, jag är Pip! Malin ser ledsen ut. Tryck på Malin så går vi dit.',
     'Hämta Kim':'Hämta rastvärden Kim i gul väst. Berätta vad du hörde.',
     'Följ med Kim':'Kim går till Malin. Följ med till bänken om du vill.',
     'Hjälp Maja':'Maja gråter vid bänken. Spring fram och fråga hur hon mår.',

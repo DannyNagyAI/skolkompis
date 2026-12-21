@@ -6,12 +6,10 @@
 #brand h1{margin:0;color:#fffcf0;font:1000 calc(10.98 * var(--u))/.98 Nunito,sans-serif;letter-spacing:calc(-.73 * var(--u));-webkit-text-stroke:calc(1.33 * var(--u)) #132b4d;paint-order:stroke fill;text-shadow:0 calc(.82 * var(--u)) #132b4d,0 calc(1.11 * var(--u)) #132b4dc2;filter:drop-shadow(0 6px 6px #06223533)}
 #brand h1 span{display:inline-block;color:#ffd242;transform:rotate(11deg) translateX(.069em)}
 .subtitle{position:relative;font-size:calc(2.44 * var(--u));font-weight:1000;letter-spacing:-.03em;margin:calc(1.1 * var(--u)) 0 0 3px;text-shadow:0 2px 8px #11213c99}
-#launch{position:absolute;top:52%;left:var(--left);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(13px,1.9vh,21px);width:min(35%,365px)}
-#launch button{display:flex;align-items:center;gap:14px;width:100%;padding:0 22px;justify-content:center;min-height:clamp(51px,8.6vh,78px);font:1000 clamp(17px,1.8vw,26px)/1 Nunito;letter-spacing:-.5px;border-radius:22px;border:3px solid #132b4d;background:white;color:#132b4d;box-shadow:0 5px #132b4d,inset 0 -5px #dce8f4,0 8px 18px #091a3d28}
-#launch #missions{background:#ffd242;box-shadow:0 5px #132b4d,inset 0 -6px #ffae21,inset 0 4px #ffef85,0 8px 18px #091a3d28}
-#launch #teacher{margin-top:5px;width:auto;min-height:44px;background:#102445a8;box-shadow:none;border:0;color:white;font-size:clamp(15px,1.25vw,19px);border-radius:24px;gap:11px;backdrop-filter:blur(8px)}
+#launch button{display:flex;align-items:center;gap:14px;width:100%;padding:0 17px;justify-content:center;min-height:clamp(51px,8.6vh,78px);font:1000 clamp(17px,1.8vw,26px)/1 Nunito;letter-spacing:-.5px;border-radius:22px;border:3px solid #132b4d;background:white;color:#132b4d;box-shadow:0 5px #132b4d,inset 0 -5px #dce8f4,0 8px 18px #091a3d28}
+#launch #playNow{background:#ffd242;box-shadow:0 5px #132b4d,inset 0 -6px #ffae21,inset 0 4px #ffef85,0 8px 18px #091a3d28}
 .play-icon{width:0;height:0;border-left:17px solid #132b4d;border-top:11px solid transparent;border-bottom:11px solid transparent}
-.ball-icon{font-size:1.28em}.book-icon{width:20px;height:15px;border:2px solid currentColor;border-radius:3px;position:relative}
+.book-icon{width:20px;height:15px;border:2px solid currentColor;border-radius:3px;position:relative}
 .book-icon:before{content:'';position:absolute;border-left:2px solid;left:7px;top:-2px;height:15px}
 #safeBar,.safeActions{display:flex;align-items:center;gap:10px}
 #safeBar{position:absolute;top:var(--gap);right:var(--gap);z-index:5}
@@ -68,8 +66,6 @@
 }
 @media(max-width:740px){
  #cover{--left:5vw;--u:1.03vw}
- #launch{width:42%}
- #launch button{padding:0 8px;gap:7px}
  #realHelp,.home-button{font-size:14px;padding:6px 12px}
  #movieCard{padding:12px 15px}
  #subtitle{font-size:17px}
@@ -82,14 +78,10 @@
  .wordmark{font-size:21px;left:12px;top:17px;letter-spacing:-1px}
  #brand{left:50%;width:max-content;transform:translateX(-50%) rotate(-3deg);bottom:auto;top:12%;text-align:center}
  .subtitle{font-size:clamp(17px,5vw,25px)}
- #launch{left:50%;translate:-50% 0;top:auto;bottom:3.3%;width:min(76%,300px);align-items:center;gap:11px}
- #launch button{min-height:clamp(45px,6.6vh,62px);font-size:18px}
- #launch #teacher{min-height:39px;margin-top:3px;padding:0 17px}
  #safeBar{gap:6px;right:11px;top:11px}
  #realHelp{font-size:13px;gap:5px;padding:6px 10px}
  #realHelp span{font-size:18px}
  #safeBar.in-game{top:70px}
- #hud #sound{position:static}
  #hud .ar,#hud #progress .star{display:none}
  #hud #quest{max-width:calc(100vw - 188px)}
  #hud #progress{padding:6px 10px}
@@ -109,9 +101,6 @@
 @media(max-height:520px) and (orientation:landscape){
  #cover{--u:min(1.05vw,1.75vh)}
  #brand{bottom:52%}
- #launch{gap:8px}
- #launch button{min-height:41px;font-size:16px}
- #launch #teacher{margin-top:2px;min-height:34px}
  #movieCard{width:52%;left:auto;right:2%;bottom:4%;translate:none;padding:10px 13px}
  #subtitle{font-size:16px}
  .caption-top span{display:none}
@@ -132,32 +121,18 @@
 @media print{#content .supportRow{display:none}}
 #brand h1{letter-spacing:calc(-.54 * var(--u))}
 #movieCard #freeze{font-weight:1000}
-#launch #classroom{background:#d4f4ff;box-shadow:0 5px #132b4d,inset 0 -5px #98dcf5}
-.pencil-icon{height:20px;width:9px;position:relative;background:#132b4d;transform:rotate(38deg);border-radius:3px 3px 0 0;margin:0 5px}
-.pencil-icon:after{content:'';position:absolute;top:21px;left:0;border:4.5px solid transparent;border-top:6px solid #132b4d}
 #safeBar:has(~dialog[open]),body:has(#modal[open]) #safeBar{display:none}
-#launch{top:49%;gap:clamp(11px,1.9vh,18px)}
-#launch button{min-height:clamp(48px,7.77vh,71px)}
 #brand{bottom:56%}
-#launch #teacher{margin-top:4px}
 @media(max-width:560px) and (orientation:portrait){
- #launch{top:auto;bottom:2.5%;gap:9px}
- #launch button{min-height:clamp(41px,5.9vh,54px);border-radius:17px}
  #brand{top:10%;bottom:auto}
- #launch #teacher{min-height:36px}
 }
 @media(max-height:520px) and (orientation:landscape){
- #launch button{min-height:36px;border-width:2px;border-radius:14px}
- #launch{top:44%;gap:8px}
- #launch #teacher{margin-top:1px;min-height:32px}
  #brand{bottom:58%}
  .wordmark{font-size:18px}
 }
 @media(max-height:455px) and (orientation:landscape){
  #brand h1{font-size:clamp(34px,16vh,72px)}
  #brand{bottom:59%}
- #launch{top:43%;gap:7px}
- #launch button{min-height:clamp(30px,9.5vh,41px)}
  .wordmark{top:3.2%}
 }
 .wordmark{color:white;text-decoration:none}
@@ -165,12 +140,7 @@
 #brand h1{font-size:calc(11.5 * var(--u));line-height:.95;color:#fffdf1;letter-spacing:calc(-.55 * var(--u))}
 .subtitle{margin-top:calc(2.84 * var(--u));font-size:calc(2.01 * var(--u))}
 #brand{bottom:54.5%;transform:rotate(-4deg)}
-#launch .minor{display:flex;gap:12px;align-items:center;width:100%;margin-top:3px}
-#launch .minor button{width:auto;border:none;min-height:44px;background:#102445c2;box-shadow:none;color:white;border-radius:22px;font-size:clamp(15px,1.26vw,19px);margin:0;padding:0 18px;font-weight:900;letter-spacing:0;gap:8px;white-space:nowrap;backdrop-filter:blur(8px)}
-#launch .minor button:hover{background:#132b4d}
 @media(max-width:850px){
- #launch .minor{gap:6px}
- #launch .minor button{padding:0 12px;font-size:14px}
  .book-icon{display:none}
 }
 @media(max-width:560px) and (orientation:portrait){
@@ -178,16 +148,12 @@
  #brand{bottom:auto;top:10%;--u:1.26vw}
  #brand .hello{font-size:19px}
  #brand .subtitle{font-size:16px;margin-top:12px}
- #launch .minor{justify-content:center;gap:10px}
- #launch .minor button{min-height:39px}
 }
 @media(max-width:380px){.wordmark{font-size:16px;left:8px}}
 @media(max-height:520px) and (orientation:landscape){
  #brand{bottom:60%;left:5%}
  #brand h1{font-size:13vh}
  .wordmark{top:3%;font-size:16px}
- #launch .minor button{min-height:30px}
- #launch .minor{margin-top:0}
 }
 @media(max-width:560px) and (orientation:portrait){
  #brand{transform:translateX(-50%) rotate(-3deg)}
@@ -197,8 +163,6 @@
 @media(max-height:650px){.speech article{padding:14px 20px}.speech article p{font-size:17px}.speech article>button{padding:9px 14px;min-height:44px;font-size:16px}.speech #content .supportRow{margin-bottom:7px}.speech #heading{font-size:21px}}
 .list-icon{width:20px;height:3px;background:currentColor;box-shadow:0 -7px currentColor,0 7px currentColor;position:relative;margin-left:9px}
 .list-icon:before{content:'';position:absolute;left:-7px;top:0;width:3px;height:3px;background:currentColor;box-shadow:inherit}
-#launch{gap:clamp(10px,1.58vh,18px)}
-#launch>button{min-height:clamp(40px,7.36vh,71px)}
 #content .mission{display:flex;align-items:center;text-align:left;background:#e6f4ff;color:#132b4d;box-shadow:inset 0 -3px #cedff6;gap:12px;padding:13px;font-size:18px}
 #content .mission .num{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:#fff;font-size:18px}
 #content .mission em{font-size:14px;display:block;font-weight:750;font-style:normal}
@@ -207,37 +171,49 @@
 #safeView .brisLinks{display:flex;gap:10px;flex-wrap:wrap}
 #safeView .brisLinks a{flex:auto;text-align:center;padding:12px;background:#d4f4ff;text-decoration:none;color:#132b4d;border-radius:18px}
 #safeView .brisLinks a:first-child{background:#ffd242}
-@media(max-width:560px) and (orientation:portrait){
- #launch{gap:9px}
- #launch>button{min-height:clamp(40px,5.75vh,54px)}
-}
 @media(max-height:700px) and (orientation:portrait){
  #brand{top:9%}
  #brand h1{font-size:49px}
  #brand .subtitle{margin-top:8px}
- #launch{gap:7px;bottom:2%}
- #launch>button{min-height:39px;font-size:16px}
 }
-@media(max-height:565px) and (orientation:landscape){
- #launch{width:min(54%,425px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- #launch>button{font-size:clamp(14px,2vw,17px);padding:4px;line-height:1.04;min-height:clamp(40px,10.3vh,53px);border-radius:16px}
- #launch>button span{display:none}
- #launch .minor{grid-column:span 2;justify-content:center;gap:10px}
- #launch .minor button{font-size:14px;min-height:35px}
-}
+
 @media(max-width:410px),(max-height:590px){
  #content .mission{padding:10px;font-size:16px;gap:9px}
  #content .mission em{font-size:13px}
 }
 .danne{position:absolute;bottom:3.5%;right:3.3%;font:800 15px/1.25 Nunito;color:white;text-decoration:none;padding:9px 16px;background:#102445c2;backdrop-filter:blur(8px);border-radius:24px}
 .danne b{text-decoration:underline;text-underline-offset:3px;font-weight:1000}
-@media(max-width:560px) and (orientation:portrait){
- .danne{bottom:4px;left:50%;right:auto;translate:-50% 0;font-size:13px;background:transparent;padding:5px 12px;color:#132b4d;white-space:nowrap}
- #launch{bottom:max(34px,4.7%)}
- #cover{background:linear-gradient(#15315d33 0%,transparent 54%,#fff5cd70)}
-}
-@media(max-height:630px) and (orientation:portrait){#launch{gap:7px;bottom:30px}#launch>button{min-height:36px}#launch .minor button{min-height:34px}}
+
 @media(max-width:560px) and (orientation:portrait){#brand{top:max(70px,10%)}}
 @media(max-width:355px) and (orientation:portrait){.wordmark{font-size:15px}#safeBar{right:7px;gap:4px}#realHelp{font-size:12px;padding:5px 8px}}
-#content .supportRow button.close{position:static;width:auto;border-radius:20px;align-self:center;font:950 14px/1 Nunito;padding:9px}
-@media(max-width:355px){#content .supportRow button.close{font-size:12px;padding:6px}#content .supportRow button{font-size:12px}}
+
+/* One main action. Keep the two links for adults along the bottom edge. */
+#launch{position:absolute;top:52%;left:var(--left);width:min(37%,360px);display:grid;gap:clamp(14px,2.4vh,24px)}
+#launch #missions{justify-self:center;min-height:48px;width:auto;border:0;border-radius:26px;font-size:18px;box-shadow:0 3px 0 #132b4d40}
+#teacher{display:flex;align-items:center;gap:8px;position:absolute;bottom:3.5%;left:var(--left);font:900 15px Nunito;color:white;padding:10px 16px;background:#102445c2;backdrop-filter:blur(8px);border-radius:24px}
+#teacher,.danne{min-height:44px;display:flex;align-items:center;gap:6px}
+#teacher{gap:10px}
+#playNow{outline-offset:7px}
+@media(max-width:560px) and (orientation:portrait){
+ #cover{background:linear-gradient(#15315d50,transparent 52%,#fff2c0aa)}
+ #launch{top:auto;bottom:max(11%,calc(58px + env(safe-area-inset-bottom)));left:50%;translate:-50% 0;width:min(81%,340px);gap:clamp(12px,2vh,18px)}
+ #launch #playNow{min-height:clamp(56px,8.5vh,78px);font-size:clamp(21px,5.9vw,26px)}
+ #launch #missions{font-size:16px;min-height:44px}
+ #teacher,.danne{bottom:max(4px,env(safe-area-inset-bottom));background:none;backdrop-filter:none;color:#132b4d;text-shadow:0 1px 5px white;font-size:13px;padding:7px 10px}
+ .danne{right:2%}
+ #teacher{left:2%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #brand{bottom:56%}
+ #launch{top:48%;gap:11px;width:40%}
+ #launch #playNow{min-height:clamp(44px,12vh,56px);font-size:18px;border-radius:18px;padding:0 8px;gap:8px}
+ #launch #missions{min-height:40px;font-size:15px}
+ #teacher,.danne{bottom:1%;font-size:13px;padding:6px 12px;min-height:36px}
+}
+.helpMalin #quest{background:#ffde60;color:#132b4d;box-shadow:0 4px #df921d}
+.helpMalin #count{color:#643c17;letter-spacing:.3px}
+.helpMalin #quest .ar{color:inherit}
+.helpMalin #quest.voiced{background:#ffde60}
+@media(max-width:560px) and (orientation:portrait){
+ .helpMalin #hud #quest{max-width:calc(100vw - 90px);padding:9px 13px}
+}

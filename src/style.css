@@ -89,7 +89,6 @@ article .close{position:absolute;top:15px;right:15px;color:var(--ink);border-rad
  article button{padding:10px 13px;font-size:16px}
 }
 @media(max-width:530px){
- #sound{position:absolute;top:55px;right:0}
  #right{gap:6px}
  .ar{display:none}
  #quest .heart{width:28px;height:28px}

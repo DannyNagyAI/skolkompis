@@ -114,7 +114,6 @@ function updateHud(){
  $('quest').setAttribute('aria-label',$('count').textContent+'. '+$('objective').textContent+'. Visa uppdragen')
  $('xp').textContent=xp[stage];$('fill').style.width=xp[stage]+'%'
  player.cape.visible=stage===3&&wear
- $('sound').classList.toggle('mute',mute);$('sound').setAttribute('aria-label',mute?'Slå på ljudeffekter':'Stäng av ljudeffekter')
  if(mode==='malin')visit.hud()
  if(mode==='story')storyHeading()
  if(mode==='room')roomHUD()
@@ -154,6 +153,7 @@ function change(next){
  $('movie').hidden=next!=='movie'
  hud.hidden=!['story','yard','room','malin'].includes(next)
  $('safeBar').classList.toggle('in-game',!hud.hidden)
+ document.body.classList.toggle('helpMalin',next==='malin')
  $('voiceToggle').hidden=next==='movie'
  $('toast').hidden=true
  $('progress').hidden=next!=='yard'
@@ -165,6 +165,11 @@ function change(next){
  }
  if(next==='yard')toast('Tryck på ! eller spring till Maja')
  visit.resetKim();tale.show(next);visit.show(next==='malin')
+ if(next==='malin'){
+  // Keep the bench in view on tall screens, also with the fixed top-down camera.
+  if(light){p.x=-2.15;p.z=5.55}
+  else if(mobile)yaw=-.46
+ }
  updateHud()
  if(!hud.hidden&&next!=='story')queueMicrotask(reader.objective)
 }
@@ -228,12 +233,12 @@ function roomTalk(){
   ['Måla över trädet så att Liv får plats.',()=>say('Pip','Vänta! Noor sa ju att trädet var viktigt. Vi kan fråga innan vi ändrar någon annans bild.',[['Prova igen',roomTalk]])]
  ])
 }
-$('classroom').onclick=enterRoom
+$('playNow').onclick=()=>change('malin')
 
 const home=()=>change('home')
 const missions=[
  ['Malin är ledsen','Lyssna och hämta en vuxen',()=>change('malin')],
- ['Rasten med Pip','Se samma rast från två håll',()=>change('movie')],
+ ['Rasten med Pip','Se samma rast från två håll',()=>{change('movie');chime([392,523,659])}],
  ['Bråk i bildsalen','Hjälp Noor och Liv att samsas',enterRoom],
  ['Lek på skolgården','Gunga och bjud med en kompis',()=>change('yard')]
 ]
@@ -243,9 +248,13 @@ function missionList(){
  player.root.visible=true
  tale.title(t,w,h);renderer.render(game,camera)
  panel('<small>Solskolan</small><h1 id="heading">Pips uppdrag</h1>',[
-  ...missions.map(([name,detail,go])=>[name,go]),['Till spelmenyn',home]])
+  ...missions.map(([name,detail,go])=>[name,go]),['Pips knep',practice.menu],['Till spelmenyn',home]])
  const cards=$('content').querySelectorAll(':scope > button')
+ const tips=cards[missions.length]
+ tips.id='pips';tips.dataset.read='Pips knep'
+ if(practice.progress)tips.textContent+=' '+practice.progress+'/3'
  missions.forEach(([name,detail],i)=>{
+  cards[i].id=['malinStart','storyStart','classroom','playground'][i]
   cards[i].className='mission'
   cards[i].dataset.read=name;cards[i].dataset.detail=detail
   cards[i].innerHTML='<span class="num">'+(completed.has(i)?'✓':i+1)+'</span><span>'+name+'<em>'+detail+'</em></span><i>›</i>'
@@ -253,14 +262,13 @@ function missionList(){
  })
 }
 $('missions').onclick=missionList
-const visit=malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say:(...args)=>say(...args),panel,guide,close,home,list:missionList,complete:()=>completed.add(0),toast,chime,guard})
+const visit=malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say:(...args)=>say(...args),panel,guide,close,home,list:missionList,complete:()=>completed.add(0),chime,guard})
 
-const learn=pipPractice({$,say:(...args)=>say(...args),panel,home,showPip:()=>change('coach'),play:i=>{
+const practice=pipPractice({$,say:(...args)=>say(...args),panel,home,showPip:()=>change('coach'),play:i=>{
  if(i===1)enterRoom()
  else change(i===0?'movie':'malin')
 }})
-$('storyStart').onclick=()=>{change('movie');chime([392,523,659])}
-$('playground').onclick=()=>change('yard')
+const learn=practice.learn
 $('teacher').onclick=teacher
 $('movie').querySelector('.home-button').onclick=home
 $('beMaja').onclick=()=>{
@@ -277,7 +285,7 @@ function teacher(){
   else actions.push(['Skriv ut lärarkort',()=>window.print()])
  }
  actions.push(['Öva på bråk i bildsalen',enterRoom],['Tillbaka',home])
- panel('<small>Klassrummet · 10 minuter</small><h1 id="heading">Vad hörde Leo?</h1><p class="guideText">Prata om figurerna. Barn får passa och behöver aldrig berätta något privat inför klassen.</p><p class="guideText"><b>1. Titta · 3 min</b>Se Leos sida och pausa. Vad såg han? Vad gissade han? Byt till Maja. Vad fick ni veta nu?</p><p class="guideText"><b>2. Om orden fastnar · 3 min</b>Spela som Maja och gå till Kim. Visa hur Maja kan be om hjälp utan att prata. Vilka vuxna finns på er skola?</p><p class="guideText"><b>3. Vem får rita? · 4 min</b>Gå till spelmenyn och välj Bråk i bildsalen. Lyssna på Noor och Liv. Vad kan Pip fråga innan någon ritar på bilden?</p><p class="guideText"><b>Efter lektionen</b>Erbjud enskilt samtal. Vuxna har ansvar för tryggheten. Följ skolans rutiner om ett barn behöver stöd.</p>',actions)
+ panel('<small>Klassrummet · 10 minuter</small><h1 id="heading">Vad hörde Leo?</h1><p class="guideText">Prata om figurerna. Barn får passa och behöver aldrig berätta något privat inför klassen.</p><p class="guideText"><b>1. Titta · 3 min</b>Se Leos sida och pausa. Vad såg han? Vad gissade han? Byt till Maja. Vad fick ni veta nu?</p><p class="guideText"><b>2. Om orden fastnar · 3 min</b>Spela som Maja och gå till Kim. Visa hur Maja kan be om hjälp utan att prata. Vilka vuxna finns på er skola?</p><p class="guideText"><b>3. Vem får rita? · 4 min</b>Välj Pips uppdrag och sedan Bråk i bildsalen. Lyssna på Noor och Liv. Vad kan Pip fråga innan någon ritar på bilden?</p><p class="guideText"><b>Efter lektionen</b>Erbjud enskilt samtal. Vuxna har ansvar för tryggheten. Följ skolans rutiner om ett barn behöver stöd.</p>',actions)
 }
 function storyGoal(){return plot===0?tale.kim.root.position:leo.root.position}
 function storyHeading(){
@@ -325,7 +333,6 @@ function storyTalk(){
  ])
 }
 
-$('sound').onclick=()=>{mute=!mute;audio();updateHud();chime([659,880])}
 function close(){focus=null;if(mode==='coach')return home();guard.silence();player.root.visible=mode==='yard'||mode==='malin'||mode==='home';maja.root.visible=true;modal.close();hud.hidden=mode!=='malin'&&mode!=='yard'&&mode!=='story'&&mode!=='room';resetInput();document.activeElement?.blur()}
 function panel(html,buttons,speech=false){
  guard.silence();resetInput();hud.hidden=true;$('toast').hidden=true
@@ -337,6 +344,12 @@ function panel(html,buttons,speech=false){
   a.append(b)
  }
  guard.controls(a,speech,close)
+ const effects=a.querySelector('.effects')
+ effects.setAttribute('aria-pressed',String(!mute))
+ effects.onclick=()=>{
+  mute=!mute;effects.setAttribute('aria-pressed',String(!mute))
+  audio();chime([659,880])
+ }
  if(!modal.open)modal.showModal()
  a.querySelector(':scope > button').focus({preventScroll:true});a.scrollTop=0
 }
@@ -374,8 +387,8 @@ function pause(){
 function help(){
  panel('<h1 id="heading">Så spelar du</h1><p>Spring med WASD, piltangenterna eller styrspaken. Hoppa med mellanslag eller pilknappen.</p><p>Dra i bilden för att titta runt. Tryck på ett utropstecken för att springa dit. När du står nära någon kan du trycka på knappen som dyker upp eller på E.</p><p>Prova att gunga eller spring in i bollen för att sparka den!</p><small>Framsteg sparas bara under spelet</small>',[['Tillbaka',pause]])
 }
-$('pause').onclick=pause;$('quest').onclick=quests;$('progress').onclick=quests
-const say=(name,text,choices)=>panel('<h1 id="heading">'+name+'</h1><p>'+text+'</p>',choices,true)
+$('pause').onclick=pause;$('quest').onclick=()=>mode==='malin'?approach():quests();$('progress').onclick=quests
+const say=(name,text,choices,prompt='')=>panel('<h1 id="heading">'+name+'</h1><p>'+text+'</p>'+(prompt?'<div class="pickReply">'+prompt+'</div>':''),choices,true)
 function meetMaja(){
  const decide=()=>say('Maja','Vet du vad? Jag vill gärna gunga. Kan vi göra det ihop?',[
    ['Ja! Jag tar den blå gungan.',()=>{close();earn()}],
@@ -451,7 +464,11 @@ function interact(){
 }
 $('act').onclick=interact;$('leap').onpointerdown=e=>{e.preventDefault();jump()}
 $('leap').onclick=e=>{if(e.detail===0)jump()}
-$('mark').onclick=()=>{if(near?.target)interact();else guide()}
+function approach(){
+ if(near?.target)interact()
+ else guide()
+}
+$('mark').onclick=approach
 const movement=['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowRight','ArrowLeft']
 addEventListener('keydown',e=>{
  if(e.altKey||e.ctrlKey||e.metaKey)return
@@ -473,14 +490,43 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>delete keys[e.code])
 addEventListener('blur',resetInput)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInput()})
-world.onpointerdown=e=>{if(!light&&!drag){drag={id:e.pointerId,x:e.clientX,y:e.clientY};world.setPointerCapture(e.pointerId)}}
+// Use the projected character, independent of the clamped offscreen marker.
+function onCharacter(x,y){
+ if(mode!=='malin'||hud.hidden)return false
+ const o=goal(),height=visit.adult()?2.45:1.88
+ let cx,top,bottom
+ if(light){
+  [cx,top]=renderer.mark(o,height)
+  bottom=renderer.mark(o,0)[1]
+ }else{
+  project.set(o.x,height,o.z).project(camera)
+  if(Math.abs(project.z)>1)return false
+  top=h*(1-project.y)/2
+  project.set(o.x,0,o.z).project(camera)
+  bottom=h*(1-project.y)/2
+  cx=w*(1+project.x)/2
+ }
+ return Math.abs(x-cx)<Math.max(28,(bottom-top)*.43)&&y>=top-8&&y<=bottom+8
+}
+world.onpointerdown=e=>{
+ if(drag||e.button!==0||light&&mode!=='malin')return
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,tap:onCharacter(e.clientX,e.clientY)}
+ world.setPointerCapture(e.pointerId)
+}
+world.onpointerup=e=>{
+ if(drag?.id===e.pointerId&&drag.tap&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<12)approach()
+}
 world.onpointermove=e=>{
- if(drag?.id!==e.pointerId)return
+ if(!drag){world.style.cursor=onCharacter(e.clientX,e.clientY)?'pointer':'';return}
+ if(drag.id!==e.pointerId)return
+ if(drag.tap&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<12)return
+ drag.tap=false
+ if(light)return
  yaw-=(e.clientX-drag.x)*.006
  pitch=clamp(pitch+(e.clientY-drag.y)*.003,.094,.72)
  drag.x=e.clientX;drag.y=e.clientY
 }
-world.onlostpointercapture=()=>drag=null
+world.onlostpointercapture=()=>{drag=null;world.style.cursor=''}
 function joystick(e){
  if(padId!==e.pointerId)return
  let b=$('pad').getBoundingClientRect(),x=e.clientX-b.x-b.width/2,z=e.clientY-b.y-b.height/2
@@ -747,9 +793,11 @@ function frame(now){
   renderer.render(game,camera)
   return
  }
+ const guidedVisit=mode==='malin'&&auto
  const steps=Math.max(1,Math.ceil(dt*70))
  for(let i=0;i<steps;i++)step(dt/steps)
  view(dt);ui()
+ if(guidedVisit&&near?.target)return interact()
  renderer.render(mode==='room'?room.scene:game,camera)
 }
 function begin(){

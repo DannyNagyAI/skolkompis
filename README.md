@@ -24,22 +24,23 @@ Efter bygget kan du också öppna `Skolkompis.html` direkt i webbläsaren. Den f
 
 Med WebGL 2 används normalt 3D. På enheter utan stöd och med vissa långsamma grafikdrivrutiner startar lätt läge automatiskt. Gå till `/?mode=lite` för en fast vy ovanifrån eller `/?mode=3d` för att begära 3D. Den fasta vyn har samma uppdrag men enklare rörelser och kameran går inte att vrida. Länkarna till hjälp och projektet kräver uppkoppling. PDF-filerna ingår i webbversionen under För klassen.
 
-- **Pips uppdrag** visar fyra val. Avklarade berättelser markeras tills fliken laddas om.
+- **Spela med Pip** startar direkt vid bänken. Tryck på Malin, utropstecknet eller **Gå till Malin** så springer Pip dit och samtalet börjar. Du kan också styra själv.
+- **Pips uppdrag** visar fyra äventyr och Pips knep. Avklarade berättelser markeras tills fliken laddas om.
 - **Malin är ledsen** låter barnet träna på att lyssna, hämta en rastvärd och ge Malin utrymme. Kim tar över och följer upp.
 - **Rasten med Pip** har samma fem sekunder från två håll. Spela sedan som Maja och be Kim om hjälp med ord eller en mening på skärmen.
 - **Bråk i bildsalen** handlar om att fråga innan man ändrar en gemensam bild. Lyssna på båda, lös det tillsammans eller be läraren om hjälp.
 - **Lek på skolgården** har fri lek och tre deluppdrag med en kompismantel som belöning vid 100 XP. Poängen visar hur långt man spelat.
 - **Pips knep** innehåller tre korta övningar där Pip ibland själv gör fel. Varje övning ger ett förslag på något att göra på skolan.
 
-Spring med WASD, piltangenter eller styrspaken. Dra i bilden för att se dig om. Hoppa med mellanslag eller den gula pilknappen. Tryck på ! för att springa till målet och E eller den gula handlingsknappen för att prata eller gunga. Hoppa av gungan med E eller hoppknappen. Spring in i bollen för att sparka den. I berättelserna går det att gå direkt till samtal via uppdragskortet. P eller Esc pausar under spel. Esc stänger en öppen dialog.
+Spring med WASD, piltangenter eller styrspaken. Dra i bilden för att se dig om. Hoppa med mellanslag eller den gula pilknappen. Tryck på ! för att springa till målet och E eller den gula handlingsknappen för att prata eller gunga. Hoppa av gungan med E eller hoppknappen. Spring in i bollen för att sparka den. För att hoppa över promenaden till Malin eller Kim, välj paus, **Visa stegen** och **Gå direkt till samtalet**. P eller Esc pausar under spel. Esc stänger en öppen dialog.
 
 ### Utforska den utbyggda gården
 
-Välj **Lek på skolgården**. Tryck på uppdraget uppe till vänster och välj **Gå till löparbanan**. Spring runt banan och följ färgprickarna mot sandlådan för att spela toner. Tryck på utropstecknet för att hitta tillbaka till ditt uppdrag. Gårdens spelbara yttermått är cirka 63 × 40 längdenheter. Skolan och uppdragens startplatser ligger kvar nära Pip.
+Välj **Pips uppdrag** och **Lek på skolgården**. Tryck på uppdraget uppe till vänster och välj **Gå till löparbanan**. Spring runt banan och följ färgprickarna mot sandlådan för att spela toner. Tryck på utropstecknet för att hitta tillbaka till ditt uppdrag. Gårdens spelbara yttermått är cirka 63 × 40 längdenheter. Skolan och uppdragens startplatser ligger kvar nära Pip.
 
 ### Lyssna
 
-**Spela med tal** (på smala skärmar **Läs upp**) aktiverar uppläsning under spelsessionen. I samtal markerar spelet det som läses. Pausa, spela om, ändra hastighet eller lyssna på ett enskilt svar via högtalaren bredvid. Ett tryck på själva svaret går vidare. **Jag behöver hjälp** väntar alltid på att barnet själv startar uppläsningen.
+Svenskt tal är på från början. Tryck på högtalaren för att slå av eller på talet. Knappen bredvid Lyssna öppnar inställningar för tal, hastighet och ljudeffekter. I samtal markerar spelet det som läses. Pausa, spela om, ändra hastighet eller lyssna på ett enskilt svar via högtalaren bredvid. Ett tryck på själva svaret går vidare. **Jag behöver hjälp** väntar alltid på att barnet själv startar uppläsningen.
 
 ## Stöd och integritet
 
@@ -67,6 +68,6 @@ Alla ljudklipp som behövs för bygget finns med i voice/mp3. Röstmodellen är 
 
 Nya repliker läggs till på egna rader i voice/manus.txt. För att generera nya klipp krävs Python, piper-tts 1.9.1, ffmpeg samt modellens .onnx och .onnx.json i samma mapp. Kör `python voice/generate.py /sökväg/sv_SE-nst-medium.onnx` och bygg sedan om spelfilen. Befintliga klipp återanvänds. Provlyssna på namn och nummer efter ändringar.
 
-Med Playwright och Chromium installerade kan du efter bygget köra `node tests/yard.cjs` och `node tests/narration.cjs`. Ange vid behov sökvägen via CHROMIUM. Ljudtestet använder spelfilen lokalt om PIP_URL saknas. Skolgårdstestet simulerar förflyttning från åtta startpunkter mot fyra olika mål och testar de tre utökade gränserna.
+Med webbservern igång testar `node tests/first-mission.cjs` hela Malins uppdrag i båda grafiklägena. Med Playwright och Chromium installerade kan du efter bygget köra `node tests/yard.cjs` och `node tests/narration.cjs`. Ange vid behov sökvägen via CHROMIUM. Ljudtestet använder spelfilen lokalt om PIP_URL saknas. Skolgårdstestet simulerar förflyttning från åtta startpunkter mot fyra olika mål och testar de tre utökade gränserna.
 
 Vid ändringar av 3D-miljön kan du bygga om bilder och hinder för lätt läge med `node tests/render.cjs` efter första bygget. Kör sedan `npm run build` och `node pack.cjs` igen. Med webbservern igång testar `NOGPU=1 node tests/launch.cjs` starten utan WebGL med pekskärmsstyrning i Chromium.

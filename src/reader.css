@@ -1,7 +1,6 @@
 #voiceToggle,.readerBar,.readerBar button,#content .previewAnswer .hearAnswer,.readIcon{display:flex;align-items:center;justify-content:center}
 #voiceToggle{gap:9px;padding:8px 17px;border-radius:28px;min-height:46px;color:#fff;background:#132b4d;font:950 16px/1 Nunito;box-shadow:0 3px 1px #132b4d36}
 #voiceToggle svg{width:21px;height:21px}
-#voiceToggle b{display:none}
 #voiceToggle[aria-pressed=true]{color:#102747;background:#ffd242}
 #voiceToggle[data-voice=playing] svg{animation:readerBeat 1.15s ease-in-out infinite alternate}
 @keyframes readerBeat{to{scale:.87;opacity:.72}}
@@ -10,20 +9,19 @@
 #content .supportRow button[data-help]{background:#fff1f4;color:#8a2143}
 #content .supportRow button[data-help]:before{content:'♥ ';color:#d82e5a}
 #content .supportRow button.close{padding:9px 16px}
-#content .readerBar{position:relative;gap:6px;justify-content:flex-start;background:#e8f4ff;border-radius:20px;margin:0 0 15px;padding:5px}
+#content .readerBar{position:relative;gap:6px;justify-content:space-evenly;flex-wrap:wrap;background:#e8f4ff;border-radius:20px;margin:0 0 15px;padding:5px}
 #content .readerBar button,#content .previewAnswer .hearAnswer{width:auto;margin:0;min-height:42px;box-shadow:none;color:#132b4d;background:transparent;border-radius:16px;gap:7px;line-height:1;font-size:15px;padding:0 9px;white-space:nowrap;font-weight:950}
-#content .readerBar .readStory{padding:0 16px;background:#153354;color:white;min-width:110px}
 .readIcon svg{width:16px;height:16px}
 .listenTriangle{display:block;width:0;height:0;border-left:11px solid currentColor;border-block:7px solid transparent}
 #content .readerBar .rewindVoice{min-width:40px;padding:0}
 .rewindVoice svg{width:21px;height:21px}
 #content .readerBar .voiceRate{min-width:46px;box-shadow:inset 0 0 0 2px #cddfec;background:#fff}
-#content .readerBar .voiceAuto{margin-left:auto;font-size:14px}
-.voiceAuto i{position:relative;display:block;width:34px;height:21px;background:#697e95;border-radius:20px}
-.voiceAuto i:after{content:'';position:absolute;inset:3px auto auto 3px;width:15px;height:15px;background:#fff;border-radius:50%;transition:translate .18s ease}
-.voiceAuto[aria-pressed=true] i{background:#08775f}
-.voiceAuto[aria-pressed=true] i:after{translate:13px 0}
-.readerBar:after{content:'';position:absolute;top:calc(100% + 3px);left:3%;height:4px;width:calc(var(--played,0%) * .94);border-radius:8px;background:#007a66;transition:width .1s linear}
+#content .readerBar :is(.voiceAuto,.effects){font-size:14px}
+:is(.voiceAuto,.effects) i{position:relative;display:block;width:34px;height:21px;background:#697e95;border-radius:20px}
+:is(.voiceAuto,.effects) i:after{content:'';position:absolute;inset:3px auto auto 3px;width:15px;height:15px;background:#fff;border-radius:50%;transition:translate .18s ease}
+:is(.voiceAuto,.effects)[aria-pressed=true] i{background:#08775f}
+:is(.voiceAuto,.effects)[aria-pressed=true] i:after{translate:13px 0}
+.supportRow:after{content:'';position:absolute;top:calc(100% + 3px);left:3%;height:4px;width:calc(var(--played,0%) * .94);border-radius:8px;background:#007a66;transition:width .1s linear}
 dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;column-gap:9px}
 .speech #content>:not(button,.previewAnswer){grid-column:1/-1}
 .speech #content>button{grid-column:1;min-height:48px}
@@ -32,7 +30,7 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
 .hearAnswer svg{width:21px;height:21px}
 #content .previewAnswer .hearAnswer[data-voice=playing],#safeView button[data-voice=playing],#listenMovie[data-voice=playing]{background:#153354;color:white}
 #content .previewAnswer .hearAnswer[data-voice=paused]{background:#ffd242}
-#content p.voiced,#safeView .voiced:not(button),#subtitle.voiced,#content .row.voiced,#content #heading.voiced{background:#fff0ac;color:#132b4d;box-shadow:0 0 0 4px #fff0ac;border-radius:5px}
+#content p.voiced,#content .pickReply.voiced,#safeView .voiced:not(button),#subtitle.voiced,#content .row.voiced,#content #heading.voiced{background:#fff0ac;color:#132b4d;box-shadow:0 0 0 4px #fff0ac;border-radius:5px}
 #content button.voiced,#safeView button.voiced,#launch button.voiced,#quest.voiced{box-shadow:0 0 0 3px #00856f,inset 0 -3px #00765729;background:#d3fbec;color:#103e36}
 #brand.voiced .hello{color:#ffdc58}
 #safeView #readHelp{font-size:16px;background:#e8f4ff;color:#132b4d;min-height:44px}
@@ -43,11 +41,8 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
 @media(min-width:791px) and (max-width:1130px){#keys span:last-child{display:none}}
 @media(max-width:870px){
  #safeBar.in-game #voiceToggle{min-height:40px;font-size:14px;padding:6px 12px}
- #safeBar.in-game #voiceToggle span{display:none}
- #safeBar.in-game #voiceToggle b{display:block}
 }
 @media(max-width:610px){
- #voiceToggle span{display:none}#voiceToggle b{display:block;font-weight:950}
  #voiceToggle{font-size:13px;gap:6px;padding:7px 10px}
  #voiceToggle svg{width:18px;height:18px}
  #realHelp span{display:none}
@@ -61,19 +56,17 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
 }
 @media(max-width:356px){
  #voiceToggle{width:41px;padding:4px}
- #voiceToggle b,#safeBar.in-game #voiceToggle b{display:none}
  #voiceToggle svg{width:21px;height:21px}
 }
 @media(max-width:510px),(max-height:650px){
  .speech #content,#content{padding:15px}
  #content .readerBar{gap:3px;padding:4px;margin-bottom:12px}
- #content .readerBar .readStory{padding:0 9px;min-width:88px;font-size:14px}
  #content .readerBar .voiceRate{min-width:40px;padding:0 6px;font-size:14px}
  #content .readerBar .rewindVoice{min-width:35px}
- #content .readerBar .voiceAuto{font-size:13px;padding:0 5px;gap:5px}
- .voiceAuto i{width:30px;height:19px}
- .voiceAuto i:after{width:13px;height:13px}
- .voiceAuto[aria-pressed=true] i:after{translate:11px 0}
+ #content .readerBar :is(.voiceAuto,.effects){font-size:13px;padding:0 5px;gap:5px}
+ :is(.voiceAuto,.effects) i{width:30px;height:19px}
+ :is(.voiceAuto,.effects) i:after{width:13px;height:13px}
+ :is(.voiceAuto,.effects)[aria-pressed=true] i:after{translate:11px 0}
  #content .supportRow{margin-bottom:7px}
  #content .supportRow button{min-height:36px;font-size:13px}
  #content .readerBar button{min-height:40px}
@@ -84,11 +77,10 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
  .caption-top span{display:none}
 }
 @media(max-width:359px){
- #content .readerBar .voiceAuto{font-size:12px;padding:0 4px}
- #content .readerBar .voiceAuto i{display:none}
- #content .readerBar .voiceAuto[aria-pressed=true]{background:#08775f;color:white}
- #content .readerBar .voiceAuto[aria-pressed=false]{background:white}
- #content .readerBar .readStory{font-size:13px;min-width:79px;padding:0 5px}
+ #content .readerBar :is(.voiceAuto,.effects){font-size:12px;padding:0 4px}
+ #content .readerBar :is(.voiceAuto,.effects) i{display:none}
+ #content .readerBar :is(.voiceAuto,.effects)[aria-pressed=true]{background:#08775f;color:white}
+ #content .readerBar :is(.voiceAuto,.effects)[aria-pressed=false]{background:white}
  .speech #content,#content{padding:12px}
 }
 @media(max-height:520px) and (orientation:landscape){
@@ -100,3 +92,27 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
  .speech #content>button{font-size:15px}
 }
 @media print{#content .readerBar,#content .previewAnswer{display:none}}
+#content .supportRow{position:relative;justify-content:flex-start;gap:6px;margin-bottom:14px}
+#content .supportRow button{min-height:44px;min-width:44px;margin:0;padding:0 12px}
+#content .supportRow .readStory{background:#153354;color:white;gap:7px;min-width:105px;font-size:15px}
+#content .supportRow .options{padding:0;display:grid;place-items:center}
+#content .options[aria-expanded=true]{background:#ffda46}
+#content .supportRow button[data-help]{margin-left:auto}
+#content .supportRow button.close{position:static;font:800 27px/1 Nunito;padding:0}
+#content .readerBar button{min-height:44px;min-width:44px}
+#content .pickReply{font:950 15px/1.2 Nunito;margin-top:12px;color:#57439f}
+.speech #content>button{font-size:18px;line-height:1.26;min-height:55px;touch-action:pan-y}
+.speech #content .previewAnswer .hearAnswer{border-radius:16px}
+#content .supportRow:after{top:calc(100% + 4px);left:0;width:var(--played,0%)}
+@media(max-width:356px){
+ #voiceToggle span{display:none}
+ #voiceToggle[aria-pressed=false] svg{opacity:.6}
+ #content .supportRow{gap:4px}
+ #content .supportRow button[data-help]{padding:0 7px}
+ #content .supportRow .readStory{min-width:90px;padding:0 7px;font-size:14px}
+}
+@media(max-width:410px),(max-height:520px){
+ .speech #content>button{font-size:16px;min-height:50px;padding:10px 13px}
+ #content .readerBar{gap:3px}
+ #content .readerBar button:is(.voiceAuto,.effects){font-size:12px;padding:0 4px}
+}

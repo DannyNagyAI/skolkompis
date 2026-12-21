@@ -61,7 +61,7 @@ export function makeStory({$,game,camera,player,maja,leo,kids,groundShadow,conta
  function title(t,w,h){
   life(t);extras(t)
   const narrow=w<=560&&h>w,aspect=w/h
-  const zz=narrow?(h<680?5.53:5.23):3.74,cy=narrow?1.64:1.55
+  const zz=narrow?(h<680?4.65:4.48):3.74,cy=narrow?1.64:1.55
   const slide=narrow?0:Math.min(2.45,aspect*zz*.213)
   player.root.position.set(0,0,7);player.root.rotation.set(0,-Math.atan2(slide,zz)+.08,0)
   player.root.scale.setScalar(narrow?1:1.16)
@@ -73,7 +73,7 @@ export function makeStory({$,game,camera,player,maja,leo,kids,groundShadow,conta
   place(leo,3.54,1.52,-.65,'wave',t)
   ball.position.set(1.63,.32,5.08);ballShadow.position.set(1.63,.031,5.08)
   camera.position.set(-slide,cy,7+zz)
-  camera.rotation.set(narrow?(h<680?-.225:-.189):-.096,0,0,'YXZ')
+  camera.rotation.set(narrow?-.197:-.096,0,0,'YXZ')
   for(let i=0;i<2;i++)swings[i].pivot.rotation.x=sin(t*1.83+i)*.123
  }
  let side=0,clock=0,paused=false,both=false

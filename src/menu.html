@@ -5,12 +5,10 @@
   <div class="subtitle">Vi övar på att vara kompisar.</div>
  </div>
  <nav id="launch" aria-label="Välj hur du vill spela">
+  <button id="playNow"><span class="play-icon" aria-hidden="true"></span>Spela med Pip</button>
   <button id="missions"><span class="list-icon" aria-hidden="true"></span>Pips uppdrag</button>
-  <button id="storyStart"><span class="play-icon"></span>Rasten med Pip</button>
-  <button id="playground"><span class="ball-icon">✦</span>Lek på skolgården</button>
-  <button id="classroom"><span class="pencil-icon"></span>Bråk i bildsalen</button>
-  <div class="minor"><button id="pips">Pips knep</button><button id="teacher"><span class="book-icon"></span>För klassen</button></div>
  </nav>
+ <button id="teacher"><span class="book-icon" aria-hidden="true"></span>För klassen</button>
  <a class="danne" href="https://dannenagy.com/" target="_blank" rel="noreferrer">Ett projekt av <b>Danne</b></a>
 </section>
 <section id="movie" hidden aria-label="Samma rast, två perspektiv">
@@ -30,7 +28,7 @@
  </div>
 </section>
 <div id="safeBar">
- <button id="voiceToggle" aria-pressed="false"><svg aria-hidden="true"><use href="#voiceIcon"/></svg><span>Spela med tal</span><b>Läs upp</b></button>
+ <button id="voiceToggle" aria-pressed="true"><svg aria-hidden="true"><use href="#voiceIcon"/></svg><span>Tal på</span></button>
  <button id="realHelp"><span aria-hidden="true">♥</span> Jag behöver hjälp</button>
 </div>
 <dialog id="safe" aria-labelledby="safeTitle">

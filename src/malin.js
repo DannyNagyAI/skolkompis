@@ -2,7 +2,7 @@
 import {child} from './people.js'
 import {blob} from './art.js'
 
-export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,panel,guide,close,home,list,complete,toast,chime,guard}){
+export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,panel,guide,close,home,list,complete,chime,guard}){
  const malin=child(cast,6),kim=tale.kim
  malin.shadow=blob(game,-4.43,0,1.28,.8,.29)
  const bench=malin.root.position,adult=kim.root.position
@@ -11,13 +11,15 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
  let phase=0,arrived=false
  const goal=()=>phase===1?adult:bench
  function hud(){
-  $('count').textContent='Malin · '+(phase+1)+'/3'
-  $('objective').textContent=labels[phase]
-  $('quest').setAttribute('aria-label',labels[phase]+'. Visa listan')
+  $('count').textContent=['Malin är ledsen','En vuxen kan hjälpa','Tillbaka till bänken'][phase]
+  const action=['Gå till Malin','Hämta Kim','Följ med Kim'][phase]
+  $('quest').setAttribute('aria-label',action)
+  $('mark').setAttribute('aria-label',action)
+  $('objective').textContent=action
  }
  function show(active){
   malin.root.visible=malin.shadow.visible=active
-  if(!active)return
+  if(!active){$('mark').setAttribute('aria-label','Spring till uppdraget');return}
   phase=0;arrived=false
   bench.set(-4.43,0,2.03)
   kids[0].root.position.set(-9.45,0,-4.01)
@@ -26,7 +28,7 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
   kim.root.visible=kim.shadow.visible=true
   adult.set(.13,0,-7.95)
   player.root.visible=true
-  hud();toast('Malin gråter vid bänken. Tryck på !',3400)
+  hud()
  }
  function resetKim(){
   adult.set(.13,0,-7.95);kim.root.rotation.y=-.22
@@ -90,9 +92,9 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
     ['”Jag ska säga åt dem själv!”',()=>say('Pip','Jag vill hjälpa till direkt. Men det kan bli otryggt. Jag går till en vuxen som kan hjälpa Malin.',[['Hämta Kim',()=>update(1)]])]
   ])
   if(phase===0)return say('Malin','Jag vill inte gå tillbaka till planen …',[
-   ['Pip frågar ”Vill du berätta? Jag lyssnar.”',hear],
-   ['Pip frågar ”Vill du gå en sväng med mig?”',()=>say('Malin','Jag vill helst vara kvar här. Kan du lyssna en stund?', [['”Ja, jag stannar här.”',hear]])]
-  ])
+   ['Vill du berätta? Jag lyssnar.',hear],
+   ['Vill du gå en sväng med mig?',()=>say('Malin','Jag vill helst vara kvar här. Kan du lyssna en stund?', [['”Ja, jag stannar här.”',hear]])]
+  ],'Vad vill du säga?')
   const tell=()=>say('Kim · rastvärd','Tack för att du berättar. Jag går till Malin nu. Jag tar hand om det här. Du får gärna följa med.',[
     ['Följ med Kim till bänken',()=>update(2)],['Gå direkt till bänken',()=>{phase=2;hud();talk()}]
   ])
@@ -110,7 +112,7 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
    ['”Okej, jag ger er lite plats.”',goodbye],
    ['”Vill du att jag väntar en bit bort?”',()=>say('Malin','Ja tack. Jag kan komma till dig när jag är klar.',[['Jag väntar vid gungorna',done]])]
   ])
-  say('Kim · rastvärd','Malin, det är inte ditt fel. Vi går undan och pratar. Jag ska se till att det slutar och kolla hur du har det nästa rast.',[['Pip frågar ”Vill du att jag stannar?”',space]])
+  say('Kim · rastvärd','Malin, det är inte ditt fel. Vi går undan och pratar. Jag ska se till att det slutar och kolla hur du har det nästa rast.',[['Vill du att jag stannar?',space]])
  }
  return {show,resetKim,hud,goal,animate,showSteps,talk,pause,malin,adult:()=>phase===1}
 }

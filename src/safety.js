@@ -44,7 +44,7 @@ export function safety($,reset,reader){
  dlg.oncancel=e=>{e.preventDefault();end()}
  function controls(container,speech,close){
   const row=document.createElement('div');row.className='supportRow'
-  row.innerHTML='<button data-help>Jag behöver hjälp</button><button class="close">Stäng</button>'
+  row.innerHTML='<button data-help aria-label="Jag behöver hjälp">Hjälp</button><button class="close" aria-label="Stäng">×</button>'
   row.querySelector('.close').onclick=close
   row.querySelector('[data-help]').onclick=()=>open()
   container.prepend(row)
