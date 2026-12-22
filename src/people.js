@@ -154,8 +154,8 @@ export function child(parent,id){
      if(crying)tears[i].position.y=-.09-(t*1.35+.5*i)%1*.244
      l.rotation.x=sit?-1.31:run?s*.62*f:0
      a.rotation.order='ZXY'
-     a.rotation.z=crying?-s*.63:sit?s*.41:wave&&i?s*(2.34+.31*sin(t*9)):s*(.22+.055*sin(t*3))
-     a.rotation.x=crying?-2.18:run?-s*.69*f:sit?-1.75:-.13
+     a.rotation.z=crying?s*(.1+.03*sin(t*6)):sit?s*.41:wave&&i?s*(2.34+.31*sin(t*9)):s*(.22+.055*sin(t*3))
+     a.rotation.x=crying?-.24:run?-s*.69*f:sit?-1.75:-.13
    }
  }
  pose(0)
