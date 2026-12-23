@@ -16,7 +16,7 @@ for weight in [800,1000]:
  f.save(fname);pdfmetrics.registerFont(RFont('N'+str(weight),fname))
 W,H=A4;cx=W/2
 name='Pip-efter-skolan.pdf' if sys.argv[-1]=='2100' else '/tmp/prov.pdf'
-url='https://skolkompis.org/pip/'
+url='https://skolkompis-nine.vercel.app/'
 c=canvas.Canvas(name,pagesize=A4,pageCompression=1)
 c.setTitle('Spela med Pip! · skolkompis.org');c.setAuthor('Danne · dannenagy.com')
 c.setSubject('Pip på Solskolan · En affisch att ta med hem.')
@@ -78,7 +78,7 @@ fill(white);c.roundRect(32,50,W-64,139,27,fill=1,stroke=0)
 title(59,146,'Skanna och spela!',28,center=False)
 title(59,119,'Gunga med Maja, hjälp Malin och',17,weight=800,center=False)
 title(59,97,'öva på att vara en bra kompis.',17,weight=800,center=False)
-title(59,69,'skolkompis.org/pip/',19,'#086258',center=False)
+title(59,69,'skolkompis-nine.vercel.app',19,'#086258',center=False)
 q=QrCodeWidget(url,barLevel='Q',barBorder=4)
 q.x=419;q.y=56;q.barWidth=q.barHeight=126;q.barFillColor=HexColor(navy)
 from reportlab.graphics.shapes import Drawing
