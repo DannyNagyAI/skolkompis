@@ -217,3 +217,5 @@
 @media(max-width:560px) and (orientation:portrait){
  .helpMalin #hud #quest{max-width:calc(100vw - 90px);padding:9px 13px}
 }
+
+.speech #content .you{display:block;color:#57439f;font:950 15px/1.2 Nunito;letter-spacing:0;text-transform:none;margin:0 0 2px}

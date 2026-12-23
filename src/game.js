@@ -99,9 +99,12 @@ function chime(notes,vol=.049,dur=.17){
  if(reader.automatic||reader.playing)vol*=.28
  notes.forEach((f,i)=>{
   let env=ctx.createGain(),osc=ctx.createOscillator(),t=ctx.currentTime+i*.102
-  osc.type='sine';osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(f*1.065,t+dur)
-  env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(vol,t+.012);env.gain.exponentialRampToValueAtTime(.0001,t+dur)
-  osc.connect(env);env.connect(ctx.destination);osc.start(t);osc.stop(t+dur)
+  // Low, soft wooden notes. Bright sine tones sounded like alarms.
+  const soft=ctx.createBiquadFilter();soft.type='lowpass';soft.frequency.value=1100
+  dur=Math.max(dur,.32);while(f>560)f/=2
+  osc.type='triangle';osc.frequency.setValueAtTime(f,t)
+  env.gain.setValueAtTime(.0001,t);env.gain.exponentialRampToValueAtTime(vol,t+.006);env.gain.exponentialRampToValueAtTime(.0001,t+dur)
+  osc.connect(soft);soft.connect(env);env.connect(ctx.destination);osc.start(t);osc.stop(t+dur)
  })
 }
 function toast(text,ms=2450){
@@ -109,7 +112,7 @@ function toast(text,ms=2450){
  toastTime=setTimeout(()=>$('toast').hidden=true,ms)
 }
 function updateHud(){
- $('count').textContent=stage===3?'Alla uppdrag klara':'Uppdrag '+(stage+1)+' av 3'
+ $('count').textContent=stage===3?'Du är Pip':'Du är Pip · '+(stage+1)+'/3'
  $('objective').textContent=stage===3?'Fri lek':titles[stage]
  $('quest').setAttribute('aria-label',$('count').textContent+'. '+$('objective').textContent+'. Visa uppdragen')
  $('xp').textContent=xp[stage];$('fill').style.width=xp[stage]+'%'
@@ -163,7 +166,8 @@ function change(next){
  if(next==='story'){
   p.set(-4.43,0,2.18);yaw=.43;angle=PI-.43;tale.beginWalk()
  }
- if(next==='yard')toast('Tryck på ! eller spring till Maja')
+ if(next==='yard'||next==='malin'||next==='room')toast('Du är Pip!')
+ if(next==='story')toast('Nu är du Maja!')
  visit.resetKim();tale.show(next);visit.show(next==='malin')
  if(next==='malin'){
   // Keep the bench in view on tall screens, also with the fixed top-down camera.
@@ -177,7 +181,7 @@ let room=null,lesson=0,fromYard=false,points=0,solution=''
 const roomTags=['Lyssna på Noor','Lyssna på Liv','Hitta en lösning','Se teckningen']
 const roomSpots=[{x:-1.97,z:-.05},{x:1.97,z:-.05},{x:0,z:.24},{x:0,z:.24}]
 function roomHUD(){
- $('count').textContent=lesson===3?'Bildsalen · klart':'Bildsalen · '+(lesson+1)+'/3'
+ $('count').textContent=lesson===3?'Du är Pip':'Du är Pip · '+(lesson+1)+'/3'
  $('objective').textContent=roomTags[lesson]
  $('quest').setAttribute('aria-label',roomTags[lesson]+'. Visa uppdraget')
 }
@@ -216,7 +220,7 @@ function roomTalk(){
      ['Pip säger ”Du vill behålla trädet. Jag ska lyssna på Liv också.”',next]])
    return say('Noor','Sluta, Liv! Du förstör ju min teckning!',[
      ['Pip säger ”Paus! Lägg ner pennorna en stund. Vad hände?”',listen],
-     ['Pip frågar ”Ska vi ta ett nytt papper?”',()=>say('Pip','En ny sida kanske hjälper. Men vi vet inte vad Noor vill än. Vi frågar först.',[['Vad hände, Noor?',listen]])]
+     ['Pip frågar ”Ska vi ta ett nytt papper?”',()=>say('Pip','En ny sida kanske hjälper. Men vi vet inte vad Noor vill än. Vi frågar först.',[['”Vad hände, Noor?”',listen]])]
    ])
  }
  if(lesson===1)return say('Liv','Det är ju vår bild! Jag ville också få rita. Det finns ingen plats för min regnbåge.',[
@@ -274,7 +278,7 @@ $('movie').querySelector('.home-button').onclick=home
 $('beMaja').onclick=()=>{
  change('story')
  step(0);view(.8);ui();renderer.render(game,camera)
- say('Pip · du spelar Maja','Jag trodde först att du ville vara själv. Nu förstår jag. Vill du gå till rastvärden Kim? Jag följer med. Du kan prata eller visa en mening.',[
+ say('Pip','Jag trodde först att du ville vara själv. Nu förstår jag. Vill du gå till rastvärden Kim? Jag följer med. Du kan prata eller visa en mening.',[
  ['Gå till Kim med Pip',guide],['Jag vill styra själv',close],['Till spelmenyn',home]
  ])
 }
@@ -315,21 +319,21 @@ function storyTalk(){
  const finish=(invited)=>{completed.add(1);return panel('<small>Rasten · två perspektiv</small><h1 id="heading">'+(invited?'En ny inbjudan':'En stund i lugn och ro')+'</h1><p>'+(invited?'Leo väntade på Majas svar. Kim kommer att fråga hur rasten blev.':'Leo lyssnade när Maja ville ha en paus. Kim finns kvar och följer upp.')+'</p><p>Vad kunde Leo ha gjort för att få höra Majas svar från början?</p>',[['Prova ett annat slut',storyTalk],['Öva på att vänta med Pip',()=>learn(0)],['Till spelmenyn',home]])}
  const kimAnswers=how=>{
    say('Kim · rastvärd',how==='ask'?'Ja, självklart. Vi går undan en stund. Vad skulle du vilja ha hjälp med?':'Tack för att du visade mig. Vi kan gå undan en stund. Vad skulle du vilja ha hjälp med?',[
-     ['Jag vill prata med Leo.',()=>say('Kim · rastvärd','Vi kan börja med att fråga vad Leo hörde. Jag stannar här och kollar hur det går efteråt.',[['Gå till Leo med Pip',next]])],
-     ['Jag vill helst stanna här lite.',()=>say('Kim · rastvärd','Det går bra. Vi kan sitta här tillsammans. Jag hjälper dig även om du inte vill prata med Leo.',[['Jag stannar hos Kim',()=>{completed.add(1);return panel('<small>Rasten · ett annat slut</small><h1 id="heading">Maja får ta sin tid</h1><p>Kim stannar kvar med Maja. De bestämmer att Kim ska möta henne även på nästa rast.</p><p>Hur märkte Maja att Kim lyssnade?</p>',[['Prova att prata med Leo',next],['Till spelmenyn',home]])}],['Nu vill jag träffa Leo',next]])]
+     ['”Jag vill prata med Leo.”',()=>say('Kim · rastvärd','Vi kan börja med att fråga vad Leo hörde. Jag stannar här och kollar hur det går efteråt.',[['Gå till Leo med Pip',next]])],
+     ['”Jag vill helst stanna här lite.”',()=>say('Kim · rastvärd','Det går bra. Vi kan sitta här tillsammans. Jag hjälper dig även om du inte vill prata med Leo.',[['Jag stannar hos Kim',()=>{completed.add(1);return panel('<small>Rasten · ett annat slut</small><h1 id="heading">Maja får ta sin tid</h1><p>Kim stannar kvar med Maja. De bestämmer att Kim ska möta henne även på nästa rast.</p><p>Hur märkte Maja att Kim lyssnade?</p>',[['Prova att prata med Leo',next],['Till spelmenyn',home]])}],['Nu vill jag träffa Leo',next]])]
    ])
  }
  if(adult)return say('Kim · rastvärd','Hej Maja. Jag har tid. Vill du prata, eller är det lättare att visa mig något?',[
-    ['Säg ”Kan jag prata med dig en stund?”',()=>kimAnswers('ask')],
+    ['”Kan jag prata med dig en stund?”',()=>kimAnswers('ask')],
     ['Visa en mening i spelet',()=>panel('<h1 id="heading">Majas mening</h1><p class="cardQuote">”Hej! Jag känner mig ensam i skolan. Kan du hjälpa mig att hitta någon att vara med?”</p><p>Bara Kim i berättelsen får se den. Ingenting skickas.</p>',[['Visa för Kim i spelet',()=>kimAnswers('card')],['Välj igen',storyTalk]],true)]
  ])
  const invite=()=>say('Leo','Jag trodde att du ville vara själv. Nästa gång ska jag vänta på ditt svar. Vill du leka nu?',[
-   ['Ja, om jag också får välja lek.',()=>say('Leo','Gärna! Vi väljer tillsammans. Jag väntar här.',[['Avsluta rasten',()=>finish(true)]])],
-   ['Inte just nu. Fråga mig gärna igen sen.',()=>say('Leo','Okej. Tack för att du sa till. Vi ses efter lunchen!', [['Avsluta rasten',()=>finish(false)]])]
+   ['”Ja, om jag också får välja lek.”',()=>say('Leo','Gärna! Vi väljer tillsammans. Jag väntar här.',[['Avsluta rasten',()=>finish(true)]])],
+   ['”Inte just nu. Fråga mig gärna igen sen.”',()=>say('Leo','Okej. Tack för att du sa till. Vi ses efter lunchen!', [['Avsluta rasten',()=>finish(false)]])]
  ])
  say('Leo','Hej Maja! Jag såg dig vid bänken. Vad hände?',[
-   ['Hörde du vad jag sa?',()=>say('Leo','Nej, jag sprang nog för fort. Vad sa du?', [['Jag frågade om jag fick följa med.',invite]])],
-   ['Jag blev ledsen när du sprang.',invite]
+   ['”Hörde du vad jag sa?”',()=>say('Leo','Nej, jag sprang nog för fort. Vad sa du?', [['”Jag frågade om jag fick följa med.”',invite]])],
+   ['”Jag blev ledsen när du sprang.”',invite]
  ])
 }
 
@@ -340,6 +344,10 @@ function panel(html,buttons,speech=false){
  let a=$('content');a.innerHTML=html
  for(let [i,[text,fn]] of buttons.entries()){
   let b=document.createElement('button');b.textContent=text;b.onclick=fn
+  // Quotation marks mean that the player says this aloud.
+  const said=/^Pip (?:säger|frågar) (”.*”)$/.exec(text)
+  if(said){b.textContent=said[1];b.dataset.read=text}
+  if(text.startsWith('”Kan jag prata med dig'))b.dataset.read='Säg '+text
   if(i===0&&(!speech||buttons.length===1))b.className='primary'
   a.append(b)
  }
@@ -388,19 +396,25 @@ function help(){
  panel('<h1 id="heading">Så spelar du</h1><p>Spring med WASD, piltangenterna eller styrspaken. Hoppa med mellanslag eller pilknappen.</p><p>Dra i bilden för att titta runt. Tryck på ett utropstecken för att springa dit. När du står nära någon kan du trycka på knappen som dyker upp eller på E.</p><p>Prova att gunga eller spring in i bollen för att sparka den!</p><small>Framsteg sparas bara under spelet</small>',[['Tillbaka',pause]])
 }
 $('pause').onclick=pause;$('quest').onclick=()=>mode==='malin'?approach():quests();$('progress').onclick=quests
-const say=(name,text,choices,prompt='')=>panel('<h1 id="heading">'+name+'</h1><p>'+text+'</p>'+(prompt?'<div class="pickReply">'+prompt+'</div>':''),choices,true)
+// The player is Pip everywhere except in Maja's story. Say so in every conversation.
+const say=(name,text,choices)=>{
+ const me=mode==='story'?'Maja':'Pip',own=name===me||name.startsWith(me+' · ')
+ const talks=choices.length>1&&choices.every(([line])=>line.includes('”'))
+ panel((own?'<small class="you">Det här är du</small>':'')+'<h1 id="heading">'+name+'</h1><p>'+text+'</p>'+
+  (talks?'<div class="pickReply" data-read="Vad vill du säga?">Du är '+me+'. Vad säger du?</div>':''),choices,true)
+}
 function meetMaja(){
  const decide=()=>say('Maja','Vet du vad? Jag vill gärna gunga. Kan vi göra det ihop?',[
-   ['Ja! Jag tar den blå gungan.',()=>{close();earn()}],
-   ['Vill du sitta här en stund först?',()=>say('Maja','Tack för att du frågar. Jag är redo nu. Vi kan ta det lugnt i början.',[['Vi gungar i din takt.',()=>{close();earn()}]])]
+   ['”Ja! Jag tar den blå gungan.”',()=>{close();earn()}],
+   ['”Vill du sitta här en stund först?”',()=>say('Maja','Tack för att du frågar. Jag är redo nu. Vi kan ta det lugnt i början.',[['”Vi gungar i din takt.”',()=>{close();earn()}]])]
  ])
  const story=()=>say('Maja','Jag frågade om någon ville gunga med mig, men alla sprang till planen. Jag blev så ledsen.',[
-   ['Det låter ensamt. Vad vill du göra nu?',decide],
-   ['Ska vi gå till planen och fråga igen?',()=>say('Maja','Jag vill helst vara här en stund. Kan du stanna hos mig?', [['Ja, jag stannar. Vad vill du göra?',decide]])]
+   ['”Det låter ensamt. Vad vill du göra nu?”',decide],
+   ['”Ska vi gå till planen och fråga igen?”',()=>say('Maja','Jag vill helst vara här en stund. Kan du stanna hos mig?', [['”Ja, jag stannar. Vad vill du göra?”',decide]])]
  ])
  say('Maja','Hej Pip … jag trodde det skulle bli en rolig rast.',[
-  ['Jag ser att du är ledsen. Vill du berätta?',story],
-  ['Ska vi försöka tänka på något roligt?',()=>say('Maja','Kanske sen. Jag skulle vilja att någon lyssnade först.',[['Jag lyssnar. Vad hände?',story]])]
+  ['”Jag ser att du är ledsen. Vill du berätta?”',story],
+  ['”Ska vi försöka tänka på något roligt?”',()=>say('Maja','Kanske sen. Jag skulle vilja att någon lyssnade först.',[['”Jag lyssnar. Vad hände?”',story]])]
  ])
 }
 function meetLeo(){
@@ -411,12 +425,12 @@ function meetLeo(){
  }
 
  const ask=()=>say('Leo','Ja, gärna! Jag skulle vilja spela något där alla får röra bollen. Har du någon idé?',[
-   ['Vi kan stå i en ring och passa till varandra.',()=>say('Leo','Kul! Jag frågar Maja om hon vill vara med. Tack för att du frågade mig!', [['Vi ses på planen!',end]])],
-   ['Vad brukar du själv gilla att leka?',()=>say('Leo','Bollkull! Vi kan börja med att fråga Maja vad hon tycker.',[['Jag följer med!',end]])]
+   ['”Vi kan stå i en ring och passa till varandra.”',()=>say('Leo','Kul! Jag frågar Maja om hon vill vara med. Tack för att du frågade mig!', [['”Vi ses på planen!”',end]])],
+   ['”Vad brukar du själv gilla att leka?”',()=>say('Leo','Bollkull! Vi kan börja med att fråga Maja vad hon tycker.',[['”Jag följer med!”',end]])]
  ])
  say('Leo','Jag har stått här hela rasten. Det är svårt att gå fram när alla redan leker.',[
-   ['Vill du leka med mig och Maja?',ask],
-   ['Häng med, vi ska spela fotboll!',()=>say('Leo','Jag vill gärna vara med, men får jag vara med och välja lek också?', [['Absolut. Vad är du sugen på?',ask]])]
+   ['”Vill du leka med mig och Maja?”',ask],
+   ['”Häng med, vi ska spela fotboll!”',()=>say('Leo','Jag vill gärna vara med, men får jag vara med och välja lek också?', [['”Absolut. Vad är du sugen på?”',ask]])]
  ])
 }
 function talk(i){
@@ -434,7 +448,7 @@ function talk(i){
  if(i===0&&stage===0)return meetMaja()
  if(i===1&&stage===2)return meetLeo()
  const hints=[stage===3?'Tack för att du lyssnade, Pip! Ska vi passa bollen?':'Jag sitter på den gröna gungan. Den blå är ledig!',stage===3?'Jag är glad att du frågade!':'Visst är det fint här på Solskolan?', 'Vet du att du kan trycka på utropstecknet för att springa dit?', 'Man kan hoppa från gungan! Prova med hoppknappen.', 'Om någon säger nej får man fråga om de vill göra något annat.', 'Min favoritlek är att hoppa hage. Vad gillar du?']
- say(['Maja','Leo','Noor','Lo','Ali','Liv'][i],hints[i],[['Vi ses!',close]])
+ say(['Maja','Leo','Noor','Lo','Ali','Liv'][i],hints[i],[['”Vi ses!”',close]])
 }
 function leave(){
  if(riding<0)return

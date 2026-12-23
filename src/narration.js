@@ -201,7 +201,7 @@ export function createReader($){
       const clone=p.cloneNode(true)
       clone.querySelectorAll('span,b').forEach(el=>el.remove())
       entries.push(cue(p,clone.textContent))
-    }else entries.push(cue(p,p.innerText))
+    }else entries.push(cue(p,p.dataset.read||p.innerText))
    }
    for(const choice of article.querySelectorAll(':scope > button')){
     entries.push(cue(choice,fromButton(choice)))

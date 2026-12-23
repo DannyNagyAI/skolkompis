@@ -11,7 +11,7 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
  let phase=0,arrived=false
  const goal=()=>phase===1?adult:bench
  function hud(){
-  $('count').textContent=['Malin är ledsen','En vuxen kan hjälpa','Tillbaka till bänken'][phase]
+  $('count').textContent='Du är Pip · '+(phase+1)+'/3'
   const action=['Gå till Malin','Hämta Kim','Följ med Kim'][phase]
   $('quest').setAttribute('aria-label',action)
   $('mark').setAttribute('aria-label',action)
@@ -92,9 +92,9 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
     ['”Jag ska säga åt dem själv!”',()=>say('Pip','Jag vill hjälpa till direkt. Men det kan bli otryggt. Jag går till en vuxen som kan hjälpa Malin.',[['Hämta Kim',()=>update(1)]])]
   ])
   if(phase===0)return say('Malin','Jag vill inte gå tillbaka till planen …',[
-   ['Vill du berätta? Jag lyssnar.',hear],
-   ['Vill du gå en sväng med mig?',()=>say('Malin','Jag vill helst vara kvar här. Kan du lyssna en stund?', [['”Ja, jag stannar här.”',hear]])]
-  ],'Vad vill du säga?')
+   ['”Vill du berätta? Jag lyssnar.”',hear],
+   ['”Vill du gå en sväng med mig?”',()=>say('Malin','Jag vill helst vara kvar här. Kan du lyssna en stund?', [['”Ja, jag stannar här.”',hear]])]
+  ])
   const tell=()=>say('Kim · rastvärd','Tack för att du berättar. Jag går till Malin nu. Jag tar hand om det här. Du får gärna följa med.',[
     ['Följ med Kim till bänken',()=>update(2)],['Gå direkt till bänken',()=>{phase=2;hud();talk()}]
   ])
@@ -110,9 +110,9 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
   const goodbye=()=>say('Pip','Självklart. Jag går en bit bort. Vi ses senare, Malin.', [['Avsluta uppdraget',done]])
   const space=()=>say('Malin','Tack, Pip. Jag vill gärna prata själv med Kim nu.',[
    ['”Okej, jag ger er lite plats.”',goodbye],
-   ['”Vill du att jag väntar en bit bort?”',()=>say('Malin','Ja tack. Jag kan komma till dig när jag är klar.',[['Jag väntar vid gungorna',done]])]
+   ['”Vill du att jag väntar en bit bort?”',()=>say('Malin','Ja tack. Jag kan komma till dig när jag är klar.',[['”Jag väntar vid gungorna”',done]])]
   ])
-  say('Kim · rastvärd','Malin, det är inte ditt fel. Vi går undan och pratar. Jag ska se till att det slutar och kolla hur du har det nästa rast.',[['Vill du att jag stannar?',space]])
+  say('Kim · rastvärd','Malin, det är inte ditt fel. Vi går undan och pratar. Jag ska se till att det slutar och kolla hur du har det nästa rast.',[['”Vill du att jag stannar?”',space]])
  }
  return {show,resetKim,hud,goal,animate,showSteps,talk,pause,malin,adult:()=>phase===1}
 }
