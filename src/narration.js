@@ -4,12 +4,15 @@ const symbol=(name)=>'<svg aria-hidden="true"><use href="#'+name+'"/></svg>'
 const speaker=symbol('voiceIcon'),pause=symbol('pauseIcon'),replay=symbol('againIcon')
 const play='<span aria-hidden="true" class="listenTriangle"></span>'
 const fromButton=b=>b.dataset.read || normalize(b.textContent)
-const cue=(el,text=el.textContent)=>({el,text:normalize(text)})
+// who picks that person's recording. Without one, the narrator reads the line.
+const cue=(el,text=el.textContent,who='')=>({el,text:normalize(text),who})
+const isSaid=b=>b.textContent.trim().startsWith('”')
 
 export function createReader($){
  const bank=$('pipAudioBank')
  const clips=new Map(Object.entries(JSON.parse(bank.textContent)).map(([k,v])=>[normalize(k),v]))
  bank.remove()
+ const keyFor=({who,text})=>who&&clips.has(who+'|'+normalize(text))?who+'|'+normalize(text):normalize(text)
  const pending=new Map()
  let waitId=0
  function fetchPack(id){
@@ -132,7 +135,7 @@ export function createReader($){
   stop()
   notice.hidden=true
   button?.closest('article')?.querySelector('.audioError')?.remove()
-  const missing=items.map(i=>clips.get(normalize(i.text))).filter(Number.isInteger)
+  const missing=items.map(i=>clips.get(keyFor(i))).filter(Number.isInteger)
   if(missing.length){
    const id=waitId
    Promise.all(missing.map(fetchPack)).then(()=>{
@@ -149,7 +152,7 @@ export function createReader($){
   // The encoder writes independent 56 kbps MP3 frames without headers or a bit reservoir.
   // Joining the frames yields one seekable media item per turn, including on mobile.
   for(const item of items){
-   const key=normalize(item.text),data=clips.get(key)
+   const key=keyFor(item),data=clips.get(key)
    if(!data){console.warn('Ljudklipp saknas:',key);continue}
    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
    const seconds=bytes.length/7000
@@ -170,6 +173,8 @@ export function createReader($){
  function panel(article,speech){
   const top=article.querySelector('.supportRow')
   const heading=article.querySelector('h1')
+  const {who='',me=''}=heading.dataset
+  const choiceCue=b=>cue(b,fromButton(b),isSaid(b)?me:'')
   const bar=document.createElement('div')
   bar.className='readerBar'
   bar.setAttribute('role','group');bar.setAttribute('aria-label','Uppläsning')
@@ -201,10 +206,10 @@ export function createReader($){
       const clone=p.cloneNode(true)
       clone.querySelectorAll('span,b').forEach(el=>el.remove())
       entries.push(cue(p,clone.textContent))
-    }else entries.push(cue(p,p.dataset.read||p.innerText))
+    }else entries.push(cue(p,p.dataset.read||p.innerText,p.dataset.read?'':who))
    }
    for(const choice of article.querySelectorAll(':scope > button')){
-    entries.push(cue(choice,fromButton(choice)))
+    entries.push(choiceCue(choice))
     if(choice.dataset.detail)entries.push(cue(choice,choice.dataset.detail))
    }
    return entries
@@ -236,7 +241,7 @@ export function createReader($){
     const b=document.createElement('button')
     b.className='hearAnswer';b.dataset.number=i+1
     paint({button:b},'idle')
-    b.onclick=()=>start([cue(choice,fromButton(choice))],b)
+    b.onclick=()=>start([choiceCue(choice)],b)
     preview.append(b);choice.after(preview)
    })
   }
@@ -246,7 +251,7 @@ export function createReader($){
   })
  }
  function welcome(){
-  start([cue($('brand'),'Hej, jag är Pip! Vi övar på att vara kompisar.')],toggle,{restart:true})
+  start([cue($('brand'),'Hej, jag är Pip! Vi övar på att vara kompisar.','Pip')],toggle,{restart:true})
  }
  function objective(){
   if(!automatic||$('hud').hidden||$('safe').open||document.hidden)return
@@ -262,7 +267,7 @@ export function createReader($){
     'Lyssna på Noor':'Två klasskompisar har börjat bråka om sin bild. Hjälp dem att lyssna på varandra.',
     'Se teckningen':'Titta! Bilden hänger på tavlan.'
   }[title]
-  start([cue($('quest'),hint||title)],toggle,{restart:true})
+  start([cue($('quest'),hint||title,hint?.startsWith('Hej, jag är Pip!')?'Pip':'')],toggle,{restart:true})
  }
  toggle.onclick=()=>{
   automatic=!automatic

@@ -1,5 +1,13 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
+// Everyone who speaks in Malin's mission has their own recording. Quoted answers belong to Pip.
+{
+ const fs=require('node:fs'),plain=v=>v.replace(/[”"]/g,'').trim()
+ const roles=new Set(Object.keys(JSON.parse(fs.readFileSync('voice/roles.json','utf8'))).map(plain))
+ const source=fs.readFileSync('src/malin.js','utf8')
+ for(const [,name,text] of source.matchAll(/say\('([^']+)','([^']+)'/g))assert(roles.has(plain(name.split(' · ')[0]+'|'+text)),name+': '+text)
+ for(const [,text] of source.matchAll(/\['(”[^']+)',/g))assert(roles.has(plain('Pip|'+text)),text)
+}
 ;(async()=>{
  const b=await chromium.launch({executablePath:process.env.CHROMIUM||'/usr/bin/chromium',args:['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage']})
  const errors=[]

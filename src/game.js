@@ -400,7 +400,7 @@ $('pause').onclick=pause;$('quest').onclick=()=>mode==='malin'?approach():quests
 const say=(name,text,choices)=>{
  const me=mode==='story'?'Maja':'Pip',own=name===me||name.startsWith(me+' · ')
  const talks=choices.length>1&&choices.every(([line])=>line.includes('”'))
- panel((own?'<small class="you">Det här är du</small>':'')+'<h1 id="heading">'+name+'</h1><p>'+text+'</p>'+
+ panel((own?'<small class="you">Det här är du</small>':'')+'<h1 id="heading" data-who="'+name.split(' · ')[0]+'" data-me="'+me+'">'+name+'</h1><p>'+text+'</p>'+
   (talks?'<div class="pickReply" data-read="Vad vill du säga?">Du är '+me+'. Vad säger du?</div>':''),choices,true)
 }
 function meetMaja(){

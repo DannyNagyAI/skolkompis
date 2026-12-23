@@ -15,42 +15,18 @@ Fortsätt
 Visa stegen
 Till spelmenyn
 Pip
-Jag hämtar Kim. Det är en vuxens jobb att få det att sluta. Jag behöver inte gå fram till dem som retas.
 Spring till Kim
 Jag vill styra själv
 Malin
-Några ropar elaka saker efter mig varje rast. Nu är jag rädd. Kan du hämta Kim?
-”Ja. Jag går till Kim nu.”
-”Jag ska säga åt dem själv!”
-Jag vill hjälpa till direkt. Men det kan bli otryggt. Jag går till en vuxen som kan hjälpa Malin.
-Jag vill inte gå tillbaka till planen …
-Vill du berätta? Jag lyssnar.
-Vill du gå en sväng med mig?
-Jag vill helst vara kvar här. Kan du lyssna en stund?
-”Ja, jag stannar här.”
 Kim · rastvärd
-Tack för att du berättar. Jag går till Malin nu. Jag tar hand om det här. Du får gärna följa med.
 Följ med Kim till bänken
 Gå direkt till bänken
-Här är Kim. Vad kan jag säga så att Kim förstår vad som händer?
-”Malin är rädd. Några retar henne varje rast. Hon är vid bänken.”
-”Något har hänt. Kan du följa med?”
-Ja, jag följer med. Du behöver inte ha alla ord. Var behövs jag?
-”Vid bänken. Malin blir retad.”
 Uppdrag klart
 En vuxen tar över
 Pip lyssnade och hämtade Kim. Malin fick välja om Pip skulle stanna.
 Vem kan du hämta på din skola? Om den första vuxna inte lyssnar, gå till en annan.
 Jag vill veta mer om Bris
-Självklart. Jag går en bit bort. Vi ses senare, Malin.
 Avsluta uppdraget
-Tack, Pip. Jag vill gärna prata själv med Kim nu.
-”Okej, jag ger er lite plats.”
-”Vill du att jag väntar en bit bort?”
-Ja tack. Jag kan komma till dig när jag är klar.
-Jag väntar vid gungorna
-Malin, det är inte ditt fel. Vi går undan och pratar. Jag ska se till att det slutar och kolla hur du har det nästa rast.
-Vill du att jag stannar?
 Vänta på svaret
 Jag ropade ”Häng med!” till Lo och sprang iväg. Oj! Jag glömde att vänta. Nu går jag tillbaka. Vad kan jag säga?
 ”Vill du vara med, Lo?” Sedan väntar jag.
@@ -321,7 +297,6 @@ Större text
 Jag behöver hjälp
 Lyssna
 Stäng
-Hej, jag är Pip! Vi övar på att vara kompisar.
 Välj ett äventyr.
 För klassen
 Spela som Maja
@@ -348,7 +323,6 @@ Maja säger
 Liv säger
 Du kan lyssna på varje svar innan du väljer.
 Klicka på högtalaren för att lyssna igen.
-Hej, jag är Pip! Malin ser ledsen ut. Tryck på Malin så går vi dit.
 Vem vill du lyssna på?
 Läs upp
 Lyssna på ett svar i taget.

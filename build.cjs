@@ -10,6 +10,8 @@ const available=Object.fromEntries(get('voice/manus.txt').trim().split('\n').map
  if(!name)throw Error('Missing audio for '+line)
  return [line,fs.readFileSync('voice/mp3/'+name).toString('base64')]
 }))
+// Lines with their own actor. The key is "Pip|text", so the same words can have several voices.
+for(const [key,name] of Object.entries(JSON.parse(get('voice/roles.json'))))available[key]=fs.readFileSync('voice/mp3/'+name).toString('base64')
 const template=get('src/base.html').replace('<main id="hud">',()=>get('src/menu.html')+'<main id="hud" hidden>').replace('<head>','<head>\n<meta name="referrer" content="no-referrer">').replace('STYLE',()=>css).replace('LICENSES',()=>lic)
 fs.mkdirSync('dist',{recursive:true})
 const names=['yard','actors','home','room']
@@ -21,7 +23,7 @@ fs.writeFileSync('Skolkompis.html',html(available,art,'<script>'+js+'</script>')
 const index={},packs=[{}]
 let bytes=0
 for(const [line,clip] of Object.entries(available)){
- if(line.startsWith('Hej, jag är Pip!')){index[line]=clip;continue}
+ if(line.startsWith('Pip|Hej, jag är Pip!')){index[line]=clip;continue}
  if(bytes+clip.length>870000){packs.push({});bytes=0}
  index[line]=packs.length-1
  packs.at(-1)[line]=clip
