@@ -56,7 +56,7 @@ Utgångspunkter som ska kontrolleras igen före lansering
 
 ## Bygg och använd
 
-Kör `npm ci`, `npm run build` och `node pack.cjs`. Node och npm behövs för att bygga. Python 3 krävs för det lokala kommandot npm start. Startkommandot serverar dist. Filerna i school kopieras till dist/for-skolor under bygget. Skolkompis.html är samma spel som dist/index.html. Vercel-anvisningarna finns i vercel/LAS-MIG.md.
+Kör `npm ci`, `npm run build` och `node pack.cjs`. Node och npm behövs för att bygga. Python 3 krävs för det lokala kommandot npm start. Startkommandot serverar dist. Filerna i school kopieras till dist/for-skolor under bygget. Ikonerna och delningsbilden ligger i bilder. Skolkompis.html är samma spel som dist/index.html. Vercel-anvisningarna finns i vercel/LAS-MIG.md.
 
 Modeller och miljö finns i people.js, yard.js, room.js och art.js. Styrning och dialoger finns i game.js, story.js, pip.js, malin.js och safety.js. Three.js, Nunito och Fredoka har licenstexter sist i spelfilen.
 

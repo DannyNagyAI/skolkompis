@@ -18,7 +18,8 @@ const names=['yard','actors','home','room']
 const art=Object.fromEntries(names.map(n=>[n,'data:image/webp;base64,'+fs.readFileSync('lite/'+n+'.webp').toString('base64')]))
 const data=(id,map)=>'<script type="application/json" id="'+id+'">'+JSON.stringify(map).replaceAll('<','\\u003c')+'</script>'
 const html=(clips,images,code)=>template.replace('<script>SCRIPT</script>',()=>data('pipAudioBank',clips)+data('lightArt',images)+code)
-fs.writeFileSync('Skolkompis.html',html(available,art,'<script>'+js+'</script>'))
+const icon='data:image/png;base64,'+fs.readFileSync('bilder/ikon.png').toString('base64')
+fs.writeFileSync('Skolkompis.html',html(available,art,'<script>'+js+'</script>').replace('href="ikon.png"',()=>'href="'+icon+'"').replace('<link rel="apple-touch-icon" href="apple-touch-icon.png">\n',''))
 // Keep the first response small. Load the same fixed audio packs for all players.
 const index={},packs=[{}]
 let bytes=0
@@ -34,4 +35,5 @@ fs.writeFileSync('dist/game.js',js)
 packs.forEach((v,i)=>fs.writeFileSync('dist/tal-'+i+'.json',JSON.stringify(v)))
 for(const n of names)fs.copyFileSync('lite/'+n+'.webp','dist/'+n+'.webp')
 fs.writeFileSync('dist/index.html',html(index,Object.fromEntries(names.map(n=>[n,n+'.webp'])),prefix+'<script src="game.js" onerror="pipRetry()"></script>'))
+fs.cpSync('bilder','dist',{recursive:true})
 fs.cpSync('school','dist/for-skolor',{recursive:true})

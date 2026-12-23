@@ -27,7 +27,7 @@
 .listen{margin-left:auto}
 #subtitle{font-size:20px;line-height:1.26;font-weight:850;margin:10px 0}
 #scrub{flex:1;accent-color:#6246c7;min-width:0;height:28px;margin:0}
-.timeline button{width:38px;height:38px;font-size:23px}
+.timeline button{width:44px;height:44px;flex:none;font-size:23px}
 #freeze{font-size:16px}
 .movie-buttons{margin-top:6px;gap:8px}
 .movie-buttons button{flex:1;background:#ffd242;color:#132b4d;min-height:48px;border-radius:16px;font-weight:1000;padding:8px;box-shadow:inset 0 -3px #ecab1b}
@@ -39,7 +39,7 @@
 .safeActions #closeHelp{padding:0 5px 4px;box-shadow:none}
 #safeView h2{font:1000 26px/1.12 Nunito;letter-spacing:-.6px;margin:10px 0 15px}
 #safeView p{font-size:17px}
-#safeView a{color:#184793;font-weight:950}
+#safeView a{color:#184793;font-weight:950;display:inline-block;padding:10px 0;margin:-10px 0}
 #safeView blockquote{margin:15px 0;font:950 29px/1.32 Nunito}
 #safeView .note{font-size:14px;color:#455572;margin:16px 0 0}
 #safeView button{margin:5px 0}

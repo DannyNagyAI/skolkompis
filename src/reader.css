@@ -21,7 +21,8 @@
 :is(.voiceAuto,.effects) i:after{content:'';position:absolute;inset:3px auto auto 3px;width:15px;height:15px;background:#fff;border-radius:50%;transition:translate .18s ease}
 :is(.voiceAuto,.effects)[aria-pressed=true] i{background:#08775f}
 :is(.voiceAuto,.effects)[aria-pressed=true] i:after{translate:13px 0}
-.supportRow:after{content:'';position:absolute;top:calc(100% + 3px);left:3%;height:4px;width:calc(var(--played,0%) * .94);border-radius:8px;background:#007a66;transition:width .1s linear}
+.supportRow:after{content:'';position:absolute;top:calc(100% + 3px);left:3%;height:4px;width:94%;border-radius:8px;background:linear-gradient(#007a66 0 0) 0/var(--played,0%) 100% no-repeat,#dfe9f0;opacity:0}
+.supportRow[style*="--played"]:after{opacity:1}
 dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;column-gap:9px}
 .speech #content>:not(button,.previewAnswer){grid-column:1/-1}
 .speech #content>button{grid-column:1;min-height:48px}
@@ -103,7 +104,7 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
 #content .pickReply{font:950 15px/1.2 Nunito;margin-top:12px;color:#57439f}
 .speech #content>button{font-size:18px;line-height:1.26;min-height:55px;touch-action:pan-y}
 .speech #content .previewAnswer .hearAnswer{border-radius:16px}
-#content .supportRow:after{top:calc(100% + 4px);left:0;width:var(--played,0%)}
+#content .supportRow:after{top:calc(100% + 4px);left:0;width:100%}
 @media(max-width:356px){
  #voiceToggle span{display:none}
  #voiceToggle[aria-pressed=false] svg{opacity:.6}
