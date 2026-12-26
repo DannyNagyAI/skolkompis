@@ -255,7 +255,7 @@ export function createReader($){
  }
  function objective(){
   if(!automatic||$('hud').hidden||$('safe').open||document.hidden)return
-  const title=$('objective').textContent
+  const title=$('objective').dataset.goal
   const hint={'Gå till Malin':'Hej, jag är Pip! Malin ser ledsen ut. Tryck på Malin så går vi dit.',
     'Hämta Kim':'Hämta rastvärden Kim i gul väst. Berätta vad du hörde.',
     'Följ med Kim':'Kim går till Malin. Följ med till bänken om du vill.',
@@ -267,7 +267,9 @@ export function createReader($){
     'Lyssna på Noor':'Två klasskompisar har börjat bråka om sin bild. Hjälp dem att lyssna på varandra.',
     'Se teckningen':'Titta! Bilden hänger på tavlan.'
   }[title]
-  start([cue($('quest'),hint||title,hint?.startsWith('Hej, jag är Pip!')?'Pip':'')],toggle,{restart:true})
+  const items=[cue($('quest'),hint||title,hint?.startsWith('Hej, jag är Pip!')?'Pip':'')]
+  if(title==='Hjälp Maja'||title==='Lyssna på Noor')items.push(cue($('mark'),'Tryck på utropstecknet så springer jag dit.'))
+  start(items,toggle,{restart:true})
  }
  toggle.onclick=()=>{
   automatic=!automatic

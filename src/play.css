@@ -1,0 +1,76 @@
+/* The same navigation and goal controls in every playable scene. */
+#steps{min-height:44px;border-radius:24px;gap:10px;text-align:left;padding:7px 12px 9px 7px;line-height:1.15;white-space:nowrap}
+#avatar{width:48px;height:48px;border-radius:50%;background:#a2e3ff 4.35% 2.78% / 2400% 3300% no-repeat}
+#avatar.maja{background-size:3200% 4400%;background-position:4.84% 58.18%;background-color:#ffe6b4}
+#who{font-weight:1000;letter-spacing:-.4px}
+#count{display:block;font-size:14px;color:#535d7a}
+#progress{font-size:14px;display:flex;align-items:center;gap:3px;padding:6px 9px;background:#fff2c5;border-radius:20px}
+#progress .star{width:21px;height:21px;margin-right:3px}
+#right #safeBar{position:static;gap:inherit}
+#right #voiceToggle{background:white;color:#142d50}
+#right #voiceToggle[aria-pressed=false]{background:#142d50;color:white}
+#voiceToggle[aria-pressed=false] .off{display:block}
+#voiceToggle .off,#voiceToggle[aria-pressed=false] .on{display:none}
+#realHelp b{display:none}
+#mark{display:flex;align-items:center;gap:6px;padding:5px 15px 5px 5px;background:white;border-radius:28px;position:fixed;left:0;top:0;translate:-50% -100%;filter:drop-shadow(0 3px 3px #132b4d40);font-weight:1000;color:#142d50;font-size:19px;white-space:nowrap;min-height:46px}
+#mark span{border-radius:50%;background:linear-gradient(#ffeb57,#ffb913);box-shadow:inset 0 -3px #ec941a;font:1000 26px/34px Nunito;width:36px;height:36px}
+#mark:after{content:'';position:absolute;top:100%;left:50%;translate:-50% -2px;border:10px solid transparent;border-top:11px solid white}
+#mark[data-side=left]:after,#mark[data-side=right]:after{top:50%;left:0;translate:-90% -50%;rotate:90deg}
+#mark[data-side=right]:after{left:100%;translate:-10% -50%;rotate:-90deg}
+#mark[data-side=up]:after{top:0;translate:-50% -86%;rotate:180deg}
+#actions{position:fixed;bottom:calc(var(--edge) + 8px);left:50%;translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:13px;white-space:nowrap}
+#quest,#swingWait{display:flex;align-items:center;justify-content:center;gap:12px;min-height:62px;padding:9px 18px 12px;border:3px solid #132b4d;border-radius:23px;background:#ffd242;color:#132b4d;box-shadow:0 4px #132b4d,inset 0 -5px #ffae21,inset 0 4px #fff3a2,0 8px 18px #091a3d28}
+#quest strong,#swingWait{font:1000 22px/1.1 Nunito;letter-spacing:-.5px}
+#quest svg:first-child{width:31px;height:31px}
+#quest .ar{color:inherit}
+#quest.moving svg:first-child{animation:moveHand .55s infinite alternate}
+@keyframes moveHand{to{transform:translateX(5px)}}
+#act{padding:10px 17px;border-radius:22px;gap:8px;min-height:48px;font-weight:1000}
+#swingWait{background:linear-gradient(90deg,#8fe7c5 var(--swung),white var(--swung));box-shadow:0 4px #132b4d}
+#swingWait .heart{width:30px;height:30px}
+#actions:has(#quest:not([hidden])) #act,#swingWait:not([hidden])+#act{font-size:15px}
+@media(min-width:741px) and (max-width:940px){
+ #actions:has(#act:not([hidden])){flex-direction:column-reverse}
+}
+@media(max-width:740px),(max-height:520px){
+ #steps{border-radius:18px;padding:5px 9px 7px 5px;gap:6px;font-size:15px}
+ #avatar{width:38px;height:38px}
+ #count{font-size:12px}
+ #right #realHelp,#right #voiceToggle{min-height:44px;font-size:14px;padding:6px 12px}
+ #right #voiceToggle{width:44px;padding:0}
+ #right #voiceToggle span{display:none}
+ #mark{font-size:16px;min-height:44px;padding:5px 12px 5px 5px}
+ #mark span{width:32px;height:32px;font-size:23px;line-height:30px}
+ #quest strong,#swingWait{font-size:19px}
+ #quest,#swingWait{min-height:54px;padding:8px 14px 10px;gap:8px;border-radius:20px}
+ #quest svg:first-child{width:26px;height:26px}
+ #actions{gap:9px}
+}
+@media(max-width:740px){
+ #actions{flex-direction:column-reverse;bottom:var(--edge)}
+ #act{padding:7px 14px}
+}
+@media(max-width:550px){
+ #right{gap:6px}
+ #right #realHelp .longHelp,#steps .ar,#progress .star{display:none}
+ #right #realHelp b{display:block;font-weight:1000}
+ #right #realHelp{padding:6px 11px;color:#8a2143;background:#fff4f6}
+ #progress{padding:5px 6px;font-size:12px}
+ #actions{bottom:calc(var(--edge) + 6px)}
+ #quest,#swingWait{min-width:min(74vw,300px);justify-content:space-between}
+ #pad{bottom:calc(var(--edge) + 83px);scale:.88;transform-origin:bottom left}
+ #leap{bottom:calc(var(--edge) + 90px);width:68px;height:68px}
+ #act{max-width:calc(100vw - 228px);white-space:normal;line-height:1.1;font-size:15px}
+}
+@media(max-width:380px){
+ #hud header{left:max(7px,env(safe-area-inset-left));right:max(7px,env(safe-area-inset-right))}
+ #steps{font-size:14px;gap:4px;padding-right:6px}
+ #avatar{width:34px;height:34px}
+ #steps:has(#progress:not([hidden])) #avatar{display:none}
+ #steps:has(#progress:not([hidden])){padding-left:9px}
+ #progress{font-size:11px}
+ #right #realHelp{padding:6px 9px}
+ #pad{scale:.77;left:10px}
+ #leap{right:10px}
+ #act{max-width:calc(100vw - 188px);padding:7px 9px}
+}

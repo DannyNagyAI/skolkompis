@@ -2,7 +2,7 @@ const fs=require('fs'), esbuild=require('esbuild')
 const get=f=>fs.readFileSync(f,'utf8')
 const font=f=> 'data:font/woff2;base64,'+fs.readFileSync('node_modules/@fontsource'+f).toString('base64')
 const js=esbuild.buildSync({entryPoints:['src/game.js'],bundle:true,minify:true,write:false,legalComments:'inline'}).outputFiles[0].text
-const css=(get('src/style.css')+'\n'+get('src/menu.css')+'\n'+get('src/reader.css')).replace('nunitoFont',font('-variable/nunito/files/nunito-latin-wght-normal.woff2')).replace('fredokaFont',font('/fredoka/files/fredoka-latin-600-normal.woff2'))
+const css=(get('src/style.css')+'\n'+get('src/menu.css')+'\n'+get('src/reader.css')+'\n'+get('src/play.css')).replace('nunitoFont',font('-variable/nunito/files/nunito-latin-wght-normal.woff2')).replace('fredokaFont',font('/fredoka/files/fredoka-latin-600-normal.woff2'))
 const lic=['three','@fontsource/fredoka','@fontsource-variable/nunito'].map(s=>get('node_modules/'+s+'/LICENSE')).join('\n')
 const recordings=JSON.parse(get('voice/clips.json'))
 const available=Object.fromEntries(get('voice/manus.txt').trim().split('\n').map(line=>{

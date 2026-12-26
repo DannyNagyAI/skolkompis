@@ -32,7 +32,7 @@
  <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="voiceIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h3l5-4q2-1 2 1v14q0 2-2 1l-5-4H3q-1 0-1-2v-4q0-2 1-2Z"/><path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
  <symbol id="againIcon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" d="M4.6 9.5a8.2 8.2 0 1 1 .8 7.6M4 3.8v6.4h6.4"/></symbol>
- <symbol id="audio" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h3l5-4q2-1 2 1v14q0 2-2 1l-5-4H3q-1 0-1-2v-4q0-2 1-2Z"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="on" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></g></symbol>
+ <symbol id="mutedIcon" viewBox="0 0 24 24"><path fill="currentColor" d="M3 8h3l5-4q2-1 2 1v14q0 2-2 1l-5-4H3q-1 0-1-2v-4q0-2 1-2Z"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m16 9 6 6m0-6-6 6"/></g></symbol>
  <symbol id="pauseIcon" viewBox="0 0 24 24"><rect x="4" y="3" width="6" height="18" rx="2.5"/><rect x="14" y="3" width="6" height="18" rx="2.5"/></symbol>
  <symbol id="mouse" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="1.5" width="14" height="21" rx="7"/><path d="M12 6V10"/></g></symbol>
  <symbol id="jump" viewBox="0 0 32 32"><path d="M5 16 16 5l11 11M16 6v20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -41,29 +41,38 @@
 <canvas id="world" aria-label="Skolkompis, ett 3D-spel på Solskolans skolgård"></canvas>
 <main id="hud">
  <header>
- <button id="quest" class="paper" aria-label="Visa rastens uppdrag">
-  <svg class="heart"><use href="#heart"/></svg>
-  <div><small id="count"></small><strong id="objective"></strong></div>
-  <svg class="ar"><use href="#arrow"/></svg>
- </button>
- <div id="right">
-  <button id="progress" class="paper" aria-label="Visa XP och belöning">
-   <svg class="star"><use href="#star"/></svg>
-   <div><b id="xp"></b> <span>XP</span><div class="track"><div id="fill"></div></div></div>
+  <button id="steps" class="paper" title="Visa stegen">
+   <span id="avatar" aria-hidden="true"></span>
+   <span><b id="who"></b><span id="count"></span></span>
+   <span id="progress"><svg class="star"><use href="#star"/></svg><b id="xp"></b> XP</span>
+   <svg class="ar" aria-hidden="true"><use href="#arrow"/></svg>
   </button>
-  <button class="paper round" id="pause" aria-label="Pausa"><svg><use href="#pauseIcon"/></svg></button>
- </div>
+  <div id="right">
+   <button class="paper round" id="pause" aria-label="Pausa"><svg><use href="#pauseIcon"/></svg></button>
+  </div>
  </header>
- <button id="mark" aria-label="Spring till uppdraget"><span>!</span></button>
- <div id="pad"><i></i></div>
- <button id="leap" aria-label="Hoppa"><svg><use href="#jump"/></svg></button>
- <div id="keys">
-  <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Spring</span>
-  <span><kbd>Mellanslag</kbd> Hoppa</span>
-  <span><kbd>E</kbd> Interagera</span>
-  <span><svg><use href="#mouse"/></svg> Dra för att se dig om</span>
+ <button id="mark"><span aria-hidden="true">!</span><b></b></button>
+ <div id="actions">
+  <button id="quest">
+   <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M12 17V8a2.3 2.3 0 0 1 4.6 0v5.5c1.4-2.1 4.1-1.6 4.5.9 1.7-1.7 4.1-.6 4.3 1.4 2-1.2 4.2.4 4 2.8l-.6 5.2c-.5 4-3.1 6-7.6 6h-3c-3.4 0-5.3-1.2-7.4-3.8l-5.5-7.2c-1.8-2.5.9-5.4 3.2-3.6l3.5 3Z" fill="white"/>
+     <path d="M6.5 10a8 8 0 1 1 15.7 0"/>
+    </g>
+   </svg>
+   <strong id="objective" aria-live="polite"></strong><svg class="ar" aria-hidden="true"><use href="#arrow"/></svg>
+  </button>
+  <div id="swingWait" role="status" hidden><span>Gunga med Maja</span><svg class="heart"><use href="#heart"/></svg></div>
+  <button class="paper" id="act" hidden></button>
  </div>
- <button class="paper" id="act" hidden></button>
+ <div id="pad"><i></i></div>
+ <button id="leap" aria-label="Hoppa"><svg><use href="#jump"/></svg><span>Hoppa</span></button>
+ <div id="keys">
+  <div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Spring</span>
+  <span><kbd>Mellanslag</kbd> Hoppa</span></div>
+  <div><span><kbd>E</kbd> Gå dit / prata</span>
+  <span><svg><use href="#mouse"/></svg> Dra för att se dig om</span></div>
+ </div>
 </main>
 <div id="toast" role="status" hidden></div>
 <dialog id="modal" aria-labelledby="heading"><article id="content"></article></dialog>

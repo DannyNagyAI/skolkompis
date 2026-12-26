@@ -20,9 +20,12 @@ export function liteRenderer(canvas,state){
   const im=images[key]=new Image()
   im.onload=resolve;im.onerror=reject;im.src=url
  }))).then(()=>{ready=true})
- function layout({p,mode}){
-  const k=Math.min(h/10.8,w/9.6)
-  return {x:w/2-p.x*k,y:h*.56-p.z*.8*k,k}
+ function layout({p,mode,riding}){
+  // Reserve space above the children for their names on short screens.
+  const wide=w>h, k=Math.min(h/(wide?14:11.2),w/9.6)
+  const centerZ=riding>=0?swingZ:p.z
+  const centerX=mode==='story'&&p.x<0?Math.max(-1,p.x*.4):0
+  return {x:w/2-(p.x-centerX)*k,y:h*(wide?.64:.56)-centerZ*.8*k,k}
  }
  function render(){
   if(!ready)return
@@ -38,7 +41,7 @@ export function liteRenderer(canvas,state){
   }
   const inside=mode==='room',movie=mode==='movie',coach=mode==='coach'
   let {x,y,k}=layout(data)
-  const close=inside?!room.actors[0].root.visible:!player.root.visible&&mode!=='story'&&!movie||coach
+  const close=inside?!room.actors[0].root.visible:mode==='story'?!kids[0].root.visible:!player.root.visible&&!movie||coach
   if(close||movie){
    let target=coach?p:movie?{x:-2.3,z:2}:goal||p
    if(!movie&&!inside&&!coach&&data.focus)target=data.focus

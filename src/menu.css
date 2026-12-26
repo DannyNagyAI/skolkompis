@@ -13,9 +13,8 @@
 .book-icon:before{content:'';position:absolute;border-left:2px solid;left:7px;top:-2px;height:15px}
 #safeBar,.safeActions{display:flex;align-items:center;gap:10px}
 #safeBar{position:absolute;top:var(--gap);right:var(--gap);z-index:5}
-#safeBar.in-game{top:auto;bottom:var(--edge)}
 #realHelp,#closeHelp,.home-button,.listen,#large,#goBack,.readStory{display:inline-flex;justify-content:center;align-items:center;gap:8px;font:950 16px/1.1 Nunito;border-radius:28px;min-height:46px;color:#132b4d;background:white;padding:8px 18px;box-shadow:0 3px 1px #132b4d36}
-#realHelp span{color:#eb4963;font-size:22px}
+#realHelp span:first-child{color:#eb4963;font-size:22px}
 #closeHelp{background:#e8f6ff;color:#132b4d;min-width:46px;padding:0 10px 4px;font:800 32px/1 Nunito}
 .home-button{position:absolute;top:var(--gap);left:var(--gap)}
 #movie{background:linear-gradient(transparent 53%,#12234655)}
@@ -55,15 +54,6 @@
 #content .supportRow~h1{padding-right:0}
 #content .readStory{background:#e5f1ff;color:#214474}
 #hud header{pointer-events:none}
-#keys{left:var(--gap);translate:none;padding:11px 16px;gap:14px}
-@media(min-width:791px) and (max-width:1010px){
- #keys span:last-child{display:none}
-}
-@media(max-width:790px),(pointer:coarse){
- #safeBar.in-game{bottom:auto;top:calc(var(--gap) + 77px)}
- #safeBar.in-game #realHelp{min-height:40px;font-size:14px;padding:6px 12px}
- #safeBar.in-game{gap:7px}
-}
 @media(max-width:740px){
  #cover{--left:5vw;--u:1.03vw}
  #realHelp,.home-button{font-size:14px;padding:6px 12px}
@@ -71,7 +61,6 @@
  #subtitle{font-size:17px}
  .movie-buttons button{font-size:15px}
  #content .supportRow{gap:5px}
- #safeBar.in-game{top:calc(var(--gap) + 65px)}
 }
 @media(max-width:560px) and (orientation:portrait){
  #cover{background:linear-gradient(#15315d33 0%,transparent 54%,#142e5360);--u:1.37vw}
@@ -80,22 +69,13 @@
  .subtitle{font-size:clamp(17px,5vw,25px)}
  #safeBar{gap:6px;right:11px;top:11px}
  #realHelp{font-size:13px;gap:5px;padding:6px 10px}
- #realHelp span{font-size:18px}
- #safeBar.in-game{top:70px}
- #hud .ar,#hud #progress .star{display:none}
- #hud #quest{max-width:calc(100vw - 188px)}
- #hud #progress{padding:6px 10px}
- #hud #quest .heart{width:24px}
- #hud #right{gap:4px}
- #hud #quest{padding:9px 7px;gap:6px}
- #hud #act{bottom:calc(var(--edge) + 112px)}
+ #realHelp span:first-child{font-size:18px}
  .caption-top{gap:8px}
  .caption-top b{font-size:21px}
  .caption-top span{font-size:12px}
  #safe article{padding:16px}
  #safe .safeActions button{padding:8px;font-size:14px}
  #safe .safeActions #closeHelp{font-size:28px}
- #safeBar.in-game #realHelp span{display:none}
  #content .supportRow button{font-size:13px}
 }
 @media(max-height:520px) and (orientation:landscape){
@@ -105,11 +85,10 @@
  #subtitle{font-size:16px}
  .caption-top span{display:none}
  .movie-buttons button{min-height:42px}
- #safeBar.in-game{top:76px}
 }
 @media(max-width:355px){
  .wordmark{font-size:17px}
- #realHelp span,.caption-top span{display:none}
+ #realHelp span:first-child,.caption-top span{display:none}
  #content .supportRow button{padding:7px}
 }
 @media print{
@@ -167,7 +146,7 @@
 #content .mission .num{display:grid;place-items:center;min-width:36px;height:36px;border-radius:50%;background:#fff;font-size:18px}
 #content .mission em{font-size:14px;display:block;font-weight:750;font-style:normal}
 #content .mission i{font-size:24px;margin-left:auto;font-style:normal}
-#content .mission:nth-of-type(1),#safeView #brisInfo{background:#ffde68;box-shadow:inset 0 -3px #efbb2c;color:#132b4d}
+#content .mission.next,#safeView #brisInfo{background:#ffde68;box-shadow:inset 0 -3px #efbb2c;color:#132b4d}
 #safeView .brisLinks{display:flex;gap:10px;flex-wrap:wrap}
 #safeView .brisLinks a{flex:auto;text-align:center;padding:12px;background:#d4f4ff;text-decoration:none;color:#132b4d;border-radius:18px}
 #safeView .brisLinks a:first-child{background:#ffd242}
@@ -209,13 +188,6 @@
  #launch #playNow{min-height:clamp(44px,12vh,56px);font-size:18px;border-radius:18px;padding:0 8px;gap:8px}
  #launch #missions{min-height:40px;font-size:15px}
  #teacher,.danne{bottom:1%;font-size:13px;padding:6px 12px;min-height:36px}
-}
-.helpMalin #quest{background:#ffde60;color:#132b4d;box-shadow:0 4px #df921d}
-.helpMalin #count{color:#643c17;letter-spacing:.3px}
-.helpMalin #quest .ar{color:inherit}
-.helpMalin #quest.voiced{background:#ffde60}
-@media(max-width:560px) and (orientation:portrait){
- .helpMalin #hud #quest{max-width:calc(100vw - 90px);padding:9px 13px}
 }
 
 .speech #content .you{display:block;color:#57439f;font:950 15px/1.2 Nunito;letter-spacing:0;text-transform:none;margin:0 0 2px}

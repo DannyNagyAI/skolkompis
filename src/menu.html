@@ -28,8 +28,8 @@
  </div>
 </section>
 <div id="safeBar">
- <button id="voiceToggle" aria-pressed="true"><svg aria-hidden="true"><use href="#voiceIcon"/></svg><span>Tal på</span></button>
- <button id="realHelp"><span aria-hidden="true">♥</span> Jag behöver hjälp</button>
+ <button id="voiceToggle" aria-pressed="true"><svg aria-hidden="true"><use class="on" href="#voiceIcon"/><use class="off" href="#mutedIcon"/></svg><span>Tal på</span></button>
+ <button id="realHelp" aria-label="Jag behöver hjälp"><span aria-hidden="true">♥</span><span class="longHelp">Jag behöver hjälp</span><b aria-hidden="true">Hjälp</b></button>
 </div>
 <dialog id="safe" aria-labelledby="safeTitle">
  <article>

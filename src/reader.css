@@ -32,21 +32,18 @@ dialog.speech #content{display:grid;grid-template-columns:minmax(0,1fr) 48px;col
 #content .previewAnswer .hearAnswer[data-voice=playing],#safeView button[data-voice=playing],#listenMovie[data-voice=playing]{background:#153354;color:white}
 #content .previewAnswer .hearAnswer[data-voice=paused]{background:#ffd242}
 #content p.voiced,#content .pickReply.voiced,#safeView .voiced:not(button),#subtitle.voiced,#content .row.voiced,#content #heading.voiced{background:#fff0ac;color:#132b4d;box-shadow:0 0 0 4px #fff0ac;border-radius:5px}
-#content button.voiced,#safeView button.voiced,#launch button.voiced,#quest.voiced{box-shadow:0 0 0 3px #00856f,inset 0 -3px #00765729;background:#d3fbec;color:#103e36}
+#content button.voiced,#safeView button.voiced,#launch button.voiced{box-shadow:0 0 0 3px #00856f,inset 0 -3px #00765729;background:#d3fbec;color:#103e36}
 #brand.voiced .hello{color:#ffdc58}
 #safeView #readHelp{font-size:16px;background:#e8f4ff;color:#132b4d;min-height:44px}
 #safeView #readHelp[data-voice=playing]{background:#153354;color:white}
 #voiceNotice{position:absolute;z-index:90;top:22%;left:50%;translate:-50% 0;width:min(470px,90%)}
 .audioError{background:#fff7c0;padding:12px 16px;color:#132b4d;border-radius:15px;font-size:16px}
 #safe .safeActions #closeHelp{color:#132b4d;background:#ebf3fa}
-@media(min-width:791px) and (max-width:1130px){#keys span:last-child{display:none}}
-@media(max-width:870px){
- #safeBar.in-game #voiceToggle{min-height:40px;font-size:14px;padding:6px 12px}
-}
+@media(min-width:791px) and (max-width:1130px){#keys>div:last-child span:last-child{display:none}}
 @media(max-width:610px){
  #voiceToggle{font-size:13px;gap:6px;padding:7px 10px}
  #voiceToggle svg{width:18px;height:18px}
- #realHelp span{display:none}
+ #realHelp span:first-child{display:none}
  #safeBar:not(.in-game){gap:5px}
  .wordmark{font-size:17px}
 }

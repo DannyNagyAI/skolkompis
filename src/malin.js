@@ -2,7 +2,7 @@
 import {child} from './people.js'
 import {blob} from './art.js'
 
-export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,panel,guide,close,home,list,complete,chime,guard}){
+export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,setGoal,say,panel,guide,close,home,list,complete,chime,guard}){
  const malin=child(cast,6),kim=tale.kim
  malin.shadow=blob(game,-4.43,0,1.28,.8,.29)
  const bench=malin.root.position,adult=kim.root.position
@@ -11,15 +11,11 @@ export function malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say,p
  let phase=0,arrived=false
  const goal=()=>phase===1?adult:bench
  function hud(){
-  $('count').textContent='Du är Pip · '+(phase+1)+'/3'
-  const action=['Gå till Malin','Hämta Kim','Följ med Kim'][phase]
-  $('quest').setAttribute('aria-label',action)
-  $('mark').setAttribute('aria-label',action)
-  $('objective').textContent=action
+  setGoal(phase,['Gå till Malin','Hämta Kim','Följ med Kim'][phase],['Malin','Kim','Bänken'][phase])
  }
  function show(active){
   malin.root.visible=malin.shadow.visible=active
-  if(!active){$('mark').setAttribute('aria-label','Spring till uppdraget');return}
+  if(!active)return
   phase=0;arrived=false
   bench.set(-4.43,0,2.03)
   kids[0].root.position.set(-9.45,0,-4.01)

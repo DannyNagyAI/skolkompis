@@ -111,21 +111,39 @@ function toast(text,ms=2450){
  clearTimeout(toastTime);$('toast').hidden=false;$('toast').textContent=text
  toastTime=setTimeout(()=>$('toast').hidden=true,ms)
 }
+// Keep the action in one place even if the player turns away from the destination.
+let interrupted=null
+const avatarSource=JSON.parse($('lightArt').textContent).actors
+$('avatar').style.backgroundImage='url("'+avatarSource+'")'
+function setGoal(step,action,label,total=3){
+ interrupted=null
+ const role=mode==='story'?'Maja':'Pip'
+ const count=step<total?'Steg '+(step+1)+' av '+total:mode==='yard'?'Fri lek':'Klart!'
+ $('who').textContent='Du är '+role
+ $('avatar').classList.toggle('maja',role==='Maja')
+ $('count').textContent=count
+ $('steps').setAttribute('aria-label','Du är '+role+'. '+count+'. '+(mode==='yard'?xp[stage]+' XP. ':'')+'Visa stegen')
+ $('objective').textContent=action
+ $('objective').dataset.goal=action
+ $('mark').querySelector('b').textContent=label
+ $('mark').setAttribute('aria-label',action)
+ near=null
+}
 function updateHud(){
- $('count').textContent=stage===3?'Du är Pip':'Du är Pip · '+(stage+1)+'/3'
- $('objective').textContent=stage===3?'Fri lek':titles[stage]
- $('quest').setAttribute('aria-label',$('count').textContent+'. '+$('objective').textContent+'. Visa uppdragen')
- $('xp').textContent=xp[stage];$('fill').style.width=xp[stage]+'%'
+ $('xp').textContent=xp[stage]
  player.cape.visible=stage===3&&wear
  if(mode==='malin')visit.hud()
  if(mode==='story')storyHeading()
  if(mode==='room')roomHUD()
+ if(mode==='yard')setGoal(stage,titles[stage],['Maja','Blå gungan','Leo',''][stage])
 }
 function earn(){
  if(stage>=3)return
  ++stage;if(stage===3)completed.add(3);updateHud();if(stage<3)reader.objective()
  chime([523,659,784,1047],.07,.35)
- toast('+'+(xp[stage]-xp[stage-1])+' XP  ·  '+(stage===3?'Manteln är din!':titles[stage]),2750)
+ if(stage<3&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  $('progress').animate([{scale:1},{scale:1.16,background:'#ffda46'},{scale:1}],{duration:690})
+ }
 }
 let keys={},t=0,vy=0,speed=0,moveX=0,moveZ=0,angle=0
 let riding=-1,rideTime=0,together=0,near=null,auto=false,idle=0,scoreWait=0
@@ -156,20 +174,19 @@ function change(next){
  $('movie').hidden=next!=='movie'
  hud.hidden=!['story','yard','room','malin'].includes(next)
  $('safeBar').classList.toggle('in-game',!hud.hidden)
- document.body.classList.toggle('helpMalin',next==='malin')
+ if(hud.hidden)$('movie').after($('safeBar'))
+ else $('right').prepend($('safeBar'))
  $('voiceToggle').hidden=next==='movie'
  $('toast').hidden=true
  $('progress').hidden=next!=='yard'
  if(next==='movie')tale.start()
- plot=0;reply='';stage=0;wear=true
+ plot=0;interrupted=null;stage=0;wear=true
  restore()
  if(next==='story'){
   p.set(-4.43,0,2.18);yaw=.43;angle=PI-.43;tale.beginWalk()
  }
- if(next==='yard'||next==='malin'||next==='room')toast('Du är Pip!')
- if(next==='story')toast('Nu är du Maja!')
  visit.resetKim();tale.show(next);visit.show(next==='malin')
- if(next==='malin'){
+ if(next==='malin'||next==='yard'){
   // Keep the bench in view on tall screens, also with the fixed top-down camera.
   if(light){p.x=-2.15;p.z=5.55}
   else if(mobile)yaw=-.46
@@ -179,11 +196,11 @@ function change(next){
 }
 let room=null,lesson=0,fromYard=false,points=0,solution=''
 const roomTags=['Lyssna på Noor','Lyssna på Liv','Hitta en lösning','Se teckningen']
+// The overhead illustration places the board closer to the table.
+const roomBoard={x:0,y:5.79,z:0}
 const roomSpots=[{x:-1.97,z:-.05},{x:1.97,z:-.05},{x:0,z:.24},{x:0,z:.24}]
 function roomHUD(){
- $('count').textContent=lesson===3?'Du är Pip':'Du är Pip · '+(lesson+1)+'/3'
- $('objective').textContent=roomTags[lesson]
- $('quest').setAttribute('aria-label',roomTags[lesson]+'. Visa uppdraget')
+ setGoal(lesson,roomTags[lesson],['Noor','Liv','Bilden','Bilden'][lesson])
 }
 function enterRoom(){
  fromYard=mode==='yard'
@@ -213,7 +230,7 @@ function roomTalk(){
    ['Pip ber om ursäkt · öva med Pip',()=>learn(1)],['Titta runt i klassrummet',close],['Prova en annan lösning',()=>{lesson=2;room.setResult(false);roomHUD();roomTalk()}],['Gå ut på skolgården',goOut],['Till spelmenyn',home]
   ])
  }
- const finish=text=>{completed.add(2);solution=text;room.setResult(true);lesson=3;p.set(0,0,4.35);angle=PI;yaw=0;pitch=.241;moveX=moveZ=vy=0;roomHUD();close();reader.objective();chime([392,493,587,784]);toast('Titta! Bilden hänger på tavlan.',3200)}
+ const finish=text=>{completed.add(2);solution=text;room.setResult(true);lesson=3;p.set(0,0,4.35);angle=PI;yaw=0;pitch=.241;moveX=moveZ=vy=0;roomHUD();close();reader.objective();chime([392,493,587,784])}
  if(lesson===3)return end()
  if(lesson===0){
    const listen=()=>say('Noor','Jag ritade mitt äppelträd. Liv började måla på det utan att fråga. Jag ville att det skulle vara kvar.',[
@@ -254,19 +271,21 @@ function missionList(){
  panel('<small>Solskolan</small><h1 id="heading">Pips uppdrag</h1>',[
   ...missions.map(([name,detail,go])=>[name,go]),['Pips knep',practice.menu],['Till spelmenyn',home]])
  const cards=$('content').querySelectorAll(':scope > button')
- const tips=cards[missions.length]
+ const tips=cards[missions.length],next=missions.findIndex((_,j)=>!completed.has(j))
  tips.id='pips';tips.dataset.read='Pips knep'
  if(practice.progress)tips.textContent+=' '+practice.progress+'/3'
  missions.forEach(([name,detail],i)=>{
   cards[i].id=['malinStart','storyStart','classroom','playground'][i]
   cards[i].className='mission'
+  if(i===next)cards[i].classList.add('next')
   cards[i].dataset.read=name;cards[i].dataset.detail=detail
   cards[i].innerHTML='<span class="num">'+(completed.has(i)?'✓':i+1)+'</span><span>'+name+'<em>'+detail+'</em></span><i>›</i>'
   if(completed.has(i))cards[i].setAttribute('aria-label',name+', klart. Spela igen')
  })
+ $('content').querySelector('.mission.next')?.focus({preventScroll:true})
 }
 $('missions').onclick=missionList
-const visit=malinQuest({cast,game,tale,kids,p,player,camera,renderer,$,say:(...args)=>say(...args),panel,guide,close,home,list:missionList,complete:()=>completed.add(0),chime,guard})
+const visit=malinQuest({cast,game,tale,kids,p,player,camera,renderer,setGoal,say:(...args)=>say(...args),panel,guide,close,home,list:missionList,complete:()=>completed.add(0),chime,guard})
 
 const practice=pipPractice({$,say:(...args)=>say(...args),panel,home,showPip:()=>change('coach'),play:i=>{
  if(i===1)enterRoom()
@@ -293,9 +312,7 @@ function teacher(){
 }
 function storyGoal(){return plot===0?tale.kim.root.position:leo.root.position}
 function storyHeading(){
- $('count').textContent='Du är Maja · '+(plot+1)+'/2'
- $('objective').textContent=plot===0?'Hitta Kim':'Prata med Leo'
- $('quest').setAttribute('aria-label',$('objective').textContent+'. Visa uppdraget')
+ setGoal(plot,plot?'Prata med Leo':'Hitta Kim',plot?'Leo':'Kim',2)
 }
 function storyGuide(){
  panel('<small>Du är Maja</small><h1 id="heading">'+(plot?'Prata med Leo':'Hitta rastvärden')+'</h1><p>'+(plot?'Leo är vid gungorna. Du kan välja vad du vill säga till honom.':'Kim har en gul väst och står framför skolan. Pip följer med dig.')+'</p>',[['Spring dit',guide],['Gå direkt till samtalet',storyTalk],['Jag styr själv',close],['Se båda sidor igen',()=>change('movie')]])
@@ -338,7 +355,21 @@ function storyTalk(){
 }
 
 function close(){focus=null;if(mode==='coach')return home();guard.silence();player.root.visible=mode==='yard'||mode==='malin'||mode==='home';maja.root.visible=true;modal.close();hud.hidden=mode!=='malin'&&mode!=='yard'&&mode!=='story'&&mode!=='room';resetInput();document.activeElement?.blur()}
+// Keep the last question in memory if a child closes a conversation by mistake.
+// On return the mission sets up its camera again, then we show that same choice.
 function panel(html,buttons,speech=false){
+ const inConversation=speech&&(
+  mode==='malin'||mode==='room'||
+  (mode==='story'&&!maja.root.visible)||(mode==='yard'&&near?.target)
+ )
+ if(inConversation&&interrupted){
+  html=interrupted.html;buttons=interrupted.buttons;interrupted=null
+ }
+ function dismiss(){
+  if(inConversation)interrupted={html,buttons}
+  close()
+ }
+ modal.oncancel=e=>{e.preventDefault();dismiss()}
  guard.silence();resetInput();hud.hidden=true;$('toast').hidden=true
  modal.className=speech?'speech':''
  let a=$('content');a.innerHTML=html
@@ -351,7 +382,7 @@ function panel(html,buttons,speech=false){
   if(i===0&&(!speech||buttons.length===1))b.className='primary'
   a.append(b)
  }
- guard.controls(a,speech,close)
+ guard.controls(a,speech,dismiss)
  const effects=a.querySelector('.effects')
  effects.setAttribute('aria-pressed',String(!mute))
  effects.onclick=()=>{
@@ -361,7 +392,6 @@ function panel(html,buttons,speech=false){
  if(!modal.open)modal.showModal()
  a.querySelector(':scope > button').focus({preventScroll:true});a.scrollTop=0
 }
-modal.oncancel=e=>{e.preventDefault();close()}
 function guide(){
  close()
  if(riding!==-1)leave()
@@ -393,9 +423,10 @@ function pause(){
  ])
 }
 function help(){
- panel('<h1 id="heading">Så spelar du</h1><p>Spring med WASD, piltangenterna eller styrspaken. Hoppa med mellanslag eller pilknappen.</p><p>Dra i bilden för att titta runt. Tryck på ett utropstecken för att springa dit. När du står nära någon kan du trycka på knappen som dyker upp eller på E.</p><p>Prova att gunga eller spring in i bollen för att sparka den!</p><small>Framsteg sparas bara under spelet</small>',[['Tillbaka',pause]])
+ const tip=light?'Tryck på utropstecknet för att springa till uppdraget.':'Dra i bilden för att titta runt. Tryck på ett utropstecken för att springa dit. När du står nära någon kan du trycka på knappen som dyker upp eller på E.'
+ panel('<h1 id="heading">Så spelar du</h1><p>Spring med WASD, piltangenterna eller styrspaken. Hoppa med mellanslag eller pilknappen.</p><p>'+tip+'</p><p>Prova att gunga eller spring in i bollen för att sparka den!</p><small>Framsteg sparas bara under spelet</small>',[['Tillbaka',pause]])
 }
-$('pause').onclick=pause;$('quest').onclick=()=>mode==='malin'?approach():quests();$('progress').onclick=quests
+$('pause').onclick=pause;$('steps').onclick=quests;$('quest').onclick=approach
 // The player is Pip everywhere except in Maja's story. Say so in every conversation.
 const say=(name,text,choices)=>{
  const me=mode==='story'?'Maja':'Pip',own=name===me||name.startsWith(me+' · ')
@@ -454,7 +485,7 @@ function leave(){
  if(riding<0)return
  let idx=riding;riding=-1
  p.set(seats[idx],1.09,swingZ+2.09);vy=2.7;moveZ=2.8;moveX=0;angle=0;pitch=.241
- together=0;chime([490,710])
+ chime([490,710])
 }
 function jump(){
  if(modal.open)return
@@ -462,7 +493,7 @@ function jump(){
  if(p.y<.001){vy=6.7;chime([350,537],.033,.136)}
 }
 function ride(i){
- riding=i;rideTime=0;together=0;angle=0;vy=moveX=moveZ=0;yaw=0;pitch=.21;chime([440,660])
+ riding=i;rideTime=0;angle=0;vy=moveX=moveZ=0;yaw=0;pitch=.21;chime([440,660])
 }
 function interact(){
  if(modal.open)return
@@ -479,8 +510,8 @@ function interact(){
 $('act').onclick=interact;$('leap').onpointerdown=e=>{e.preventDefault();jump()}
 $('leap').onclick=e=>{if(e.detail===0)jump()}
 function approach(){
- if(near?.target)interact()
- else guide()
+ if(near?.target)return interact()
+ if(goal()&&!auto)guide()
 }
 $('mark').onclick=approach
 const movement=['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown','ArrowRight','ArrowLeft']
@@ -497,33 +528,49 @@ addEventListener('keydown',e=>{
  }
  if(mode==='movie')return
  if(e.code==='KeyP'){if(!e.repeat)pause();return}
- if(e.code==='Space'){e.preventDefault();if(!e.repeat)jump()}
- if(e.code==='KeyE'&&!e.repeat)interact()
+ if(e.code==='Space'){
+  if(e.target.matches?.('button:focus-visible'))return
+  e.preventDefault()
+  if(!e.repeat)jump()
+ }
+ if(e.code==='KeyE'&&!e.repeat){if(near||riding>=0)interact();else approach()}
  if(movement.includes(e.code)){e.preventDefault();keys[e.code]=1;auto=false}
 })
 addEventListener('keyup',e=>delete keys[e.code])
 addEventListener('blur',resetInput)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)resetInput()})
-// Use the projected character, independent of the clamped offscreen marker.
+// The walking destination can be in front of the visible person or drawing.
+function targetPoint(){
+ if(mode!=='room')return goal()
+ if(lesson<2)return room.actors[lesson+1].root.position
+ if(lesson===3&&light)return roomBoard
+ return (lesson===3?room.display:room.sheet).position
+}
+function screenPoint(o,height){
+ if(light)return renderer.mark(o,height)
+ project.set(o.x,height,o.z).project(camera)
+ if(Math.abs(project.z)>1)return null
+ return [w*(1+project.x)/2,h*(1-project.y)/2]
+}
+function targetHeight(){
+ if(mode==='room'&&lesson>=2)return targetPoint().y+(lesson===3?1.24:.3)
+ if(mode==='malin'&&visit.adult()||mode==='story'&&!plot)return 2.55
+ return 2.26
+}
 function onCharacter(x,y){
- if(mode!=='malin'||hud.hidden)return false
- const o=goal(),height=visit.adult()?2.45:1.88
- let cx,top,bottom
- if(light){
-  [cx,top]=renderer.mark(o,height)
-  bottom=renderer.mark(o,0)[1]
- }else{
-  project.set(o.x,height,o.z).project(camera)
-  if(Math.abs(project.z)>1)return false
-  top=h*(1-project.y)/2
-  project.set(o.x,0,o.z).project(camera)
-  bottom=h*(1-project.y)/2
-  cx=w*(1+project.x)/2
- }
- return Math.abs(x-cx)<Math.max(28,(bottom-top)*.43)&&y>=top-8&&y<=bottom+8
+ if(hud.hidden||riding>=0)return false
+ const o=targetPoint()
+ if(!o)return false
+ const drawing=mode==='room'&&lesson>=2,swing=mode==='yard'&&stage===1
+ const top=screenPoint(o,swing?3.2:targetHeight())
+ const bottom=screenPoint(o,drawing?o.y-(lesson===3?1.24:.38):0)
+ if(!top||!bottom)return false
+ const height=Math.abs(bottom[1]-top[1])
+ const half=drawing?Math.max(52,height):Math.max(32,height*.48)
+ return Math.abs(x-(top[0]+bottom[0])/2)<half&&Math.abs(y-(top[1]+bottom[1])/2)<Math.max(32,height/2+12)
 }
 world.onpointerdown=e=>{
- if(drag||e.button!==0||light&&mode!=='malin')return
+ if(drag||e.button!==0||hud.hidden)return
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,tap:onCharacter(e.clientX,e.clientY)}
  world.setPointerCapture(e.pointerId)
 }
@@ -774,21 +821,46 @@ function ui(){
     consider('ride',i,{x:seats[i],z:swingZ},stage===1?'Gunga med Maja':'Gunga',i===0&&stage===1,2.13)
   }
  }
- let name=riding>=0?(stage===1?'Hoppa av · '+Math.floor(100*together/4.5)+' %':'Hoppa av'):near?.text
- $('act').hidden=!name
+ // A tap on a goal includes the conversation or boarding the swing.
+ // Keep unrelated nearby actions separate so they never replace the goal.
+ const waiting=riding===0&&stage===1
+ $('swingWait').toggleAttribute('hidden',!waiting)
+ if(waiting){
+  const progress=$('swingWait')
+  const label=together>0?'Vi gungar!':'Vänta på Maja'
+  if(progress.firstElementChild.textContent!==label)progress.firstElementChild.textContent=label
+  progress.style.setProperty('--swung',Math.min(100,together/4.5*100)+'%')
+ }
+ const name=riding>=0?'Hoppa av':near?.target?null:near?.text
+ $('act').toggleAttribute('hidden',!name)
  if(name&&$('act').dataset.action!==name){$('act').innerHTML='<kbd>E</kbd>'+name;$('act').dataset.action=name}
- const o=goal(),marker=$('mark')
- marker.hidden=!o||riding>=0||near?.target
- if(marker.hidden)return
- project.set(o.x,mode==='room'?(lesson>=2?1.47:2.24):(mode==='story'&&!plot||mode==='malin'&&visit.adult())?2.6:stage===1?1.99:2.046,o.z)
- project.project(camera)
+ const o=targetPoint(),marker=$('mark')
+ const objective=$('objective')
+ const action=interrupted?'Fortsätt prata':near?.target?near.text:objective.dataset.goal
+ if(objective.textContent!==action)objective.textContent=action
+ $('quest').toggleAttribute('hidden',!o||waiting)
+ $('quest').classList.toggle('moving',auto)
+ if(marker.toggleAttribute('hidden',!o||riding>=0||!!near?.target))return
+ const top=screenPoint(o,targetHeight())
  const dx=o.x-p.x,dz=o.z-p.z
- const r=dx*cos(yaw)+dz*sin(yaw),f=dx*sin(yaw)-dz*cos(yaw)
- let x=w*(.5+.5*project.x),y=h*(.5-.5*project.y)
- if(light)[x,y]=renderer.mark(o)
- else if(project.z>1||f<-3){x=r>0?w:0;y=h*.56}
- const minY=w<740?132:166
- x=clamp(x,37,w-37);y=clamp(y,minY,h*(mobile?.713:.841))
+ const r=dx*cos(yaw)+dz*sin(yaw)
+ let [x,y]=top||[r>0?w:0,h*.48]
+ // Keep the entire label tappable, even for an off-screen goal.
+ const edge=marker.offsetWidth/2+6
+ const minY=$('steps').getBoundingClientRect().bottom+marker.offsetHeight+6
+ const padTop=$('pad').getBoundingClientRect().top||h
+ const maxY=Math.max(minY,Math.min(padTop,$('actions').getBoundingClientRect().top)-12)
+ let side=x<0?'left':x>w?'right':y<minY-6?'up':y>maxY?'down':''
+ if(side==='left'||side==='right')y=h*.44
+ if(side==='up'&&y>minY-100){
+  // When the label would cover a face, move it next to the target.
+  const right=x<w/2
+  x+=(right?1:-1)*(edge+(mode==='room'&&lesson===3?75:35))
+  side=right?'left':'right'
+ }
+ if(marker.dataset.side!==side)marker.dataset.side=side
+ x=clamp(x,edge+8,w-edge-8)
+ y=clamp(y,minY,maxY)
  marker.style.transform='translate3d('+x+'px,'+y+'px,0)'
 }
 let last=performance.now()
@@ -807,7 +879,7 @@ function frame(now){
   renderer.render(game,camera)
   return
  }
- const guidedVisit=mode==='malin'&&auto
+ const guidedVisit=auto
  const steps=Math.max(1,Math.ceil(dt*70))
  for(let i=0;i<steps;i++)step(dt/steps)
  view(dt);ui()

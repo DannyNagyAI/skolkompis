@@ -57,7 +57,7 @@ const esbuild=require('esbuild')
    fs.writeFileSync('/tmp/yard-'+name+'.jpg',Buffer.from(img.split(',')[1],'base64'))
   }
  }
- await page.evaluate(()=>document.getElementById('quest').click())
+ await page.evaluate(()=>document.getElementById('steps').click())
  await page.getByText('Gå till löparbanan',{exact:true}).evaluate(el=>el.click())
  assert(await page.evaluate(()=>!document.getElementById('modal').open))
  const edges=await page.evaluate(()=>testYard.edges())
