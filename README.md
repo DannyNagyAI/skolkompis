@@ -35,6 +35,7 @@ Med WebGL 2 används normalt 3D. På enheter utan stöd och med vissa långsamma
 ### Så spelar du
 
 - **Tryck för att gå.** Den gula knappen visar vad du kan göra nu. Tryck på den eller på målet i bilden. Pip eller Maja går dit och börjar prata, gunga eller titta på bilden. När målet är utanför bilden visar namnskylten med utropstecknet vägen. Porträttet uppe till vänster visar vem du spelar och vilket steg du är på. Tryck där för att se uppdraget.
+- **Prata med en kompis.** Den gula pratbubblan visar vad kompisen säger. Under den ser du vem du spelar. Tryck på högtalaren bredvid ett svar för att höra det först. Tryck på själva svaret när du har valt. Om orden fastnar hos Kim räcker det att be Kim följa med.
 - **Styr själv.** Spring med WASD, piltangenterna eller styrspaken. Du kan ta över även när figuren är på väg. Dra i bilden för att se dig om i 3D. Tryck på E för att prata eller gunga i närheten, annars för att gå till målet. Hoppa med mellanslag eller hoppknappen. Spring in i bollen för att sparka den.
 - **Gunga med Maja.** Vänta på Maja och gunga tills mätaren fyllts. Du kan då trycka på **Bjud in Leo** direkt. Hoppa av med E, hoppknappen eller **Hoppa av**. Om du kliver av tidigt kan du fortsätta gunga utan att börja om.
 - **Pausa.** P eller Esc pausar under spel. Krysset eller Esc stänger en dialog. Öppna samma uppdragssamtal igen för att fortsätta där du slutade. För att hoppa över promenaden till Malin eller Kim, tryck på porträttet och välj **Gå direkt till samtalet**.
@@ -45,7 +46,7 @@ Välj **Pips uppdrag** och **Lek på skolgården**. Tryck på stegknappen uppe t
 
 ### Lyssna
 
-Svenskt tal är på från början. Tryck på högtalaren för att slå av eller på talet. Knappen bredvid Lyssna öppnar inställningar för tal, hastighet och ljudeffekter. I samtal markerar spelet det som läses. Pausa, spela om, ändra hastighet eller lyssna på ett enskilt svar via högtalaren bredvid. Ett tryck på själva svaret går vidare. **Jag behöver hjälp** väntar alltid på att barnet själv startar uppläsningen.
+Svenskt tal är på från början. Använd **Tal på** eller **Tal av** i spelvyn. Under ett samtal kan du pausa eller lyssna igen med knappen längst upp vid namnet. Reglagen bredvid öppnar inställningar för tal, hastighet och ljudeffekter. Spelet markerar det som läses. **Jag behöver hjälp** väntar alltid på att barnet själv startar uppläsningen.
 
 ## Stöd och integritet
 

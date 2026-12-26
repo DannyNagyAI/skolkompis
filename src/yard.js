@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {timber} from './sunlight.js'
 import {PI,cos,sin,rand,group,mesh,egg,box,cyl,rod,line,batch,art,paint,blob} from './art.js'
 const white=0xfff8dc,wood=0xb36a40,roof=0x336786,red=0xef6143,navy=0x25516a
 export const seats=[4.15,6.45],swingZ=-.85
@@ -73,6 +74,19 @@ function yardMap(){
  c.strokeStyle='#fffadb';c.lineWidth=.088;c.strokeRect(10.5,-6.7,8.5,7)
  c.beginPath();c.arc(14.75,-3.2,1.47,0,2*PI);c.stroke()
  road('#fffadb',.086,[[14.75,-6.7],[14.75,.3]])
+ // Dappled light along the edge of the playground, baked into the ground map.
+ for(const [x,z,size] of [[-6.1,1.3,3.7],[10.7,.1,3.2],[-8.5,-8.7,3.8],[10.5,-8.8,3.1],[-12.6,5.6,3.7],[16.4,8.5,3.6],[-8.8,9.3,3.1],[7.2,10.5,3]]){
+  const shade=c.createRadialGradient(x,z,0,x,z,size)
+  shade.addColorStop(0,'#2d486e55');shade.addColorStop(.63,'#3b53792d');shade.addColorStop(1,'#47649b00')
+  circle(x,z,size,shade)
+  for(let i=0;i<88;i++){
+   const angle=i*2.4,r=size*Math.sqrt((i+.5)/88)
+   const u=x+r*cos(angle),v=z+r*sin(angle),a=.08+.21*sin(i*48)**2
+   const spot=c.createRadialGradient(u,v,0,u,v,a)
+   spot.addColorStop(0,'#fffada77');spot.addColorStop(.6,'#ffecaf49');spot.addColorStop(1,'#ffe8a100')
+   circle(u,v,a,spot)
+  }
+ }
  })
 }
 function school(city){
@@ -152,7 +166,15 @@ function tree(p,x,z,k=1,type=0,distant=false){
  const palettes=[[0x51b946,0x69c945,0x99db40,0x80ce38],[0x279c61,0x3ab351,0x66ce57,0x57c357],[0x489c44,0x76c635,0xbbdf42,0x92cc31]]
  let cols=palettes[type]
  for(let [u,y,v,r,c] of [[0,3.16,0,1.51,0],[-1.016,3.56,.09,1.275,1],[1.08,3.355,0,1.16,3],[.322,4.294,-.4,1.48,1],[.099,3.664,.838,1.288,3],[-.279,4.911,.195,1.22,2],[1,4.44,.249,.923,2]]){
-  egg(g,cols[c],u,y,v,r,r*1.035,r,distant?7:12)
+  egg(g,cols[c],u,y,v,r,r*1.035,r,distant?7:16)
+  if(!distant&&Math.abs(x)<17){
+   for(let j=0;j<12;j++){
+    const a=2.4*j+c,dy=.86-j*.145,dx=Math.sqrt(1-dy*dy)*cos(a)
+    const dz=Math.sqrt(1-dy*dy)*sin(a)
+    const leaf=egg(g,cols[dy>.35?2:dy<-.25?0:3],u+r*dx,y+r*dy,v+r*dz,.124,.053,.077,6)
+    leaf.rotation.set(-dy,a,.4*cos(a))
+   }
+  }
  }
  if(!distant){blob(p,x,z,k*4,k*3,.3);solid(x,z,.62*k,.62*k,4*k)}
 }
@@ -176,7 +198,9 @@ function garden(g,x,z,r=1,n=10){
   egg(g,0xffb50f,u,h+.024,v+.037,.056,.055,.05,6)
  }
 }
+let oak
 function bench(g,x,z,ang){
+ oak??=timber()
  let b=group(g,x,0,z);b.rotation.y=ang
  for(let s of [-1,1]){
    for(let v of [-1,1])box(b,navy,s*1.164,.314,.273*v,.115,.624,.148,.033)
@@ -184,8 +208,11 @@ function bench(g,x,z,ang){
    box(b,navy,s*1.164,.5,0,.128,.116,.944)
  }
  for(let j=0;j<3;j++){
-   box(b,0xe68b3c,0,.606,.284*(j-1),3.037,.116,.254,.039)
-   if(j<2)box(b,0xef9047,0,.919+.293*j,-.352-j*.042,3.05,.252,.132,.034).rotation.x=-.134
+   box(b,oak,0,.606,.284*(j-1),3.037,.116,.254,.039)
+   if(j<2)box(b,oak,0,.919+.293*j,-.352-j*.042,3.05,.252,.132,.034).rotation.x=-.134
+ }
+ for(const dx of [-1.17,1.17])for(let i=0;i<2;i++){
+  egg(b,0x684d42,dx,.919+.293*i,-.285-i*.042,.03,.03,.012,10)
  }
  solid(x,z,3,.99,1.32);blob(g,x,z,4,1.75,.31).rotation.z=ang
 }
@@ -194,8 +221,11 @@ export function makeYard(scene){
  const sky=mesh(scene,new T.SphereGeometry(110,40,28),new T.ShaderMaterial({
   side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`varying vec3 v;void main(){
-    float h=max(normalize(v).y,0.0);
-    gl_FragColor=vec4(mix(vec3(.59,.90,1.),vec3(.045,.462,1.),smoothstep(-.06,.34,h)),1.);
+    vec3 dir=normalize(v);
+    float h=max(dir.y,0.0);
+    vec3 sky=mix(vec3(.87,.94,.88),vec3(.045,.425,.98),smoothstep(-.06,.38,h));
+    float glow=pow(max(0.,dot(dir,normalize(vec3(-.72,.52,-1.)))),9.);
+    gl_FragColor=vec4(sky+vec3(.62,.35,.08)*glow,1.);
     #include <colorspace_fragment>
   }`}))
  sky.castShadow=false

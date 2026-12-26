@@ -1,3 +1,4 @@
+import {sunbeams} from './sunlight.js'
 import {liteRenderer,liteYard} from './lite.js'
 import {createReader} from './narration.js'
 import {malinQuest} from './malin.js'
@@ -15,7 +16,7 @@ const svg=s=>'<svg class="'+s+'"><use href="#'+s+'"/></svg>'
 let world=$('world')
 const modal=$('modal'),hud=$('hud')
 const game=new T.Scene(),camera=new T.PerspectiveCamera(52,1,.05,160)
-game.fog=new T.FogExp2(0xbdeeff,.017)
+game.fog=new T.FogExp2(0xbde7ff,.014)
 const requested=new URLSearchParams(location.search).get('mode')
 let renderer,focus=null
 if(requested!=='lite'){
@@ -34,28 +35,40 @@ if(light){
  const fresh=world.cloneNode(false)
  world.replaceWith(fresh);world=fresh
  document.body.classList.add('light')
- renderer=liteRenderer(world,()=>({mode,p,t,room,kids,visit,tale,player,ball,riding,stage,goal:goal(),speed,angle,focus}))
+ renderer=liteRenderer(world,()=>({mode,p,t,room,kids,visit,tale,player,ball,riding,stage,goal:goal(),speed,angle,focus,sideTalk:sideTalk.matches}))
 }else{
  world.addEventListener('webglcontextlost',()=>location.replace('?mode=lite'))
 }
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true
-const sun=new T.DirectionalLight(0xffeed3,2.13)
-sun.position.set(-24,46,18)
+const sun=new T.DirectionalLight(0xffe6c6,2.34)
+sun.position.set(-28,42,16)
 sun.castShadow=true;sun.shadow.mapSize.set(2048,2048)
 Object.assign(sun.shadow.camera,{left:-33,right:46,bottom:-38,top:37,near:.5,far:98})
 sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.028;sun.shadow.bias=-.00019
-game.add(sun,new T.HemisphereLight(0xfffaff,0xffd0c0,1.94))
-const fillLight=new T.DirectionalLight(0xb5e1ff,.56);fillLight.position.set(1,1,-1.7);game.add(fillLight)
+game.add(sun,new T.HemisphereLight(0xe1ecff,0xffd0bb,1.83))
+const fillLight=new T.DirectionalLight(0xc2eaff,.72);fillLight.position.set(1,1,-1.7);game.add(fillLight)
 const swings=light?liteYard(game):makeYard(game)
+if(!light)sunbeams(game,sun)
 let w,h,mobile,yaw=0,pitch=.241,camDist=5.8
+// Keep the listener's face in view beside the replies on a wide screen.
+// Only offset this draw. The walking camera and target projection stay centered.
+const sideTalk=matchMedia('(min-width:620px) and (max-height:540px), (min-width:900px)')
+function renderTalk(){
+ const dx=sideTalk.matches?Math.min(w*.29,295):0
+ const dy=sideTalk.matches?-h*.14:mobile&&h<620?h*.105:0
+ if(!light)camera.setViewOffset(w,h,dx,dy,w,h)
+ renderer.render(mode==='room'?room.scene:game,camera)
+ if(!light)camera.clearViewOffset()
+}
 function resize(){
  w=innerWidth;h=innerHeight;mobile=w/h<.91
  camera.aspect=w/h;camera.fov=mobile?62:52;camera.updateProjectionMatrix()
  renderer.setPixelRatio(Math.min(2,devicePixelRatio,Math.sqrt(2350000/(w*h))))
  renderer.setSize(w,h,false)
- if(modal.open)renderer.render(mode==='room'?room.scene:game,camera)
+ if(modal.open&&modal.classList.contains('speech'))renderTalk()
+ else if(modal.open)renderer.render(mode==='room'?room.scene:game,camera)
 }
 resize();window.addEventListener('resize',resize)
 const cast=group(game)
@@ -114,7 +127,7 @@ function toast(text,ms=2450){
 // Keep the action in one place even if the player turns away from the destination.
 let interrupted=null
 const avatarSource=JSON.parse($('lightArt').textContent).actors
-$('avatar').style.backgroundImage='url("'+avatarSource+'")'
+document.documentElement.style.setProperty('--actors','url("'+avatarSource+'")')
 function setGoal(step,action,label,total=3){
  interrupted=null
  const role=mode==='story'?'Maja':'Pip'
@@ -187,6 +200,7 @@ function change(next){
  }
  visit.resetKim();tale.show(next);visit.show(next==='malin')
  if(next==='malin'||next==='yard'){
+  groundShadow.visible=contact.visible=true
   // Keep the bench in view on tall screens, also with the fixed top-down camera.
   if(light){p.x=-2.15;p.z=5.55}
   else if(mobile)yaw=-.46
@@ -223,7 +237,7 @@ function roomMenu(){
 }
 function roomTalk(){
  const focus=lesson<2?lesson:2
- room.view(camera,w,h,yaw,pitch,focus);renderer.render(room.scene,camera)
+ room.view(camera,w,h,yaw,pitch,focus);renderTalk()
  const next=()=>{lesson++;roomHUD();close();reader.objective();chime([523,660])}
  const end=()=>{
   panel('<small>Bildsalen · tillsammans</small><h1 id="heading">Båda fick plats</h1><p>'+solution+'</p><p>Pip lyssnade på båda och frågade först. Om någon blir rädd eller gör någon illa ska en vuxen hjälpa till.</p>',[
@@ -233,25 +247,25 @@ function roomTalk(){
  const finish=text=>{completed.add(2);solution=text;room.setResult(true);lesson=3;p.set(0,0,4.35);angle=PI;yaw=0;pitch=.241;moveX=moveZ=vy=0;roomHUD();close();reader.objective();chime([392,493,587,784])}
  if(lesson===3)return end()
  if(lesson===0){
-   const listen=()=>say('Noor','Jag ritade mitt äppelträd. Liv började måla på det utan att fråga. Jag ville att det skulle vara kvar.',[
-     ['Pip säger ”Du vill behålla trädet. Jag ska lyssna på Liv också.”',next]])
+   const listen=()=>say('Noor','Liv målade på mitt träd utan att fråga. Jag vill ha kvar det!',[
+     ['”Jag förstår. Nu vill jag höra Liv.”',next]])
    return say('Noor','Sluta, Liv! Du förstör ju min teckning!',[
-     ['Pip säger ”Paus! Lägg ner pennorna en stund. Vad hände?”',listen],
-     ['Pip frågar ”Ska vi ta ett nytt papper?”',()=>say('Pip','En ny sida kanske hjälper. Men vi vet inte vad Noor vill än. Vi frågar först.',[['”Vad hände, Noor?”',listen]])]
+     ['”Vänta lite. Vad hände?”',listen],
+     ['”Ska vi ta ett nytt papper?”',()=>say('Pip','Jag vet ju inte vad Noor vill än.',[['”Vad hände, Noor?”',listen]])]
    ])
  }
- if(lesson===1)return say('Liv','Det är ju vår bild! Jag ville också få rita. Det finns ingen plats för min regnbåge.',[
-  ['”Du vill få plats. Var skulle en regnbåge passa?”',()=>say('Liv','Kanske på den tomma delen? Jag kan ju fråga Noor innan jag ritar.',[['Gå till teckningen',next]])],
-  ['”Ska vi dra ett streck mellan era halvor?”',()=>say('Liv','Fast vi ville ju rita ihop. Jag vill fråga vad Noor tycker först.',[['Gå till teckningen',next]])]
+ if(lesson===1)return say('Liv','Jag vill också rita! Min regnbåge får inte plats.',[
+  ['”Var skulle regnbågen få plats?”',()=>say('Liv','Bredvid trädet! Jag ska fråga Noor först.',[['Gå till teckningen',next]])],
+  ['”Ska ni dela på pappret?”',()=>say('Liv','Vi vill ju rita ihop. Vad tycker Noor?',[['Gå till teckningen',next]])]
  ])
  function result(team){
-   const detail=team?'Noor ville ha kvar trädet. Liv frågade om hon fick rita en regnbåge bredvid. Noor sa ja!':'Läraren hjälpte båda att prata till punkt. De kom överens om att låta trädet stå och rita en regnbåge tillsammans.'
+   const detail=team?'Liv frågade först. Noor sa ja till en regnbåge bredvid trädet!':'Kim lyssnade på båda. Nu får både trädet och regnbågen plats.'
    say(team?'Noor och Liv':'Läraren Kim',detail,[[team?'Låt Liv rita regnbågen':'Rita tillsammans',()=>finish(detail)]])
  }
- say('Pip','Noor vill behålla trädet och Liv vill också rita. Hur kan vi hjälpa båda?',[
-  ['Fråga om en regnbåge får plats bredvid trädet.',()=>result(true)],
-  ['Be en lärare hjälpa dem att prata klart.',()=>result(false)],
-  ['Måla över trädet så att Liv får plats.',()=>say('Pip','Vänta! Noor sa ju att trädet var viktigt. Vi kan fråga innan vi ändrar någon annans bild.',[['Prova igen',roomTalk]])]
+ say('Pip','Hur får både trädet och regnbågen plats?',[
+  ['Fråga Noor om Liv får rita bredvid.',()=>result(true)],
+  ['Be läraren hjälpa till.',()=>result(false)],
+  ['Måla över trädet.',()=>say('Pip','Då försvinner Noors träd. Vad kan vi göra i stället?',[['Prova igen',roomTalk]])]
  ])
 }
 $('playNow').onclick=()=>change('malin')
@@ -285,7 +299,7 @@ function missionList(){
  $('content').querySelector('.mission.next')?.focus({preventScroll:true})
 }
 $('missions').onclick=missionList
-const visit=malinQuest({cast,game,tale,kids,p,player,camera,renderer,setGoal,say:(...args)=>say(...args),panel,guide,close,home,list:missionList,complete:()=>completed.add(0),chime,guard})
+const visit=malinQuest({cast,game,tale,kids,p,player,camera,renderTalk,setGoal,say:(...args)=>say(...args),panel,guide,close,home,list:missionList,complete:()=>completed.add(0),chime,guard})
 
 const practice=pipPractice({$,say:(...args)=>say(...args),panel,home,showPip:()=>change('coach'),play:i=>{
  if(i===1)enterRoom()
@@ -296,8 +310,8 @@ $('teacher').onclick=teacher
 $('movie').querySelector('.home-button').onclick=home
 $('beMaja').onclick=()=>{
  change('story')
- step(0);view(.8);ui();renderer.render(game,camera)
- say('Pip','Jag trodde först att du ville vara själv. Nu förstår jag. Vill du gå till rastvärden Kim? Jag följer med. Du kan prata eller visa en mening.',[
+ step(0);view(.8);ui();renderTalk()
+ say('Pip','Maja, ska vi gå till Kim? Jag följer med dig.',[
  ['Gå till Kim med Pip',guide],['Jag vill styra själv',close],['Till spelmenyn',home]
  ])
 }
@@ -331,20 +345,20 @@ function storyTalk(){
  const d=(adult?1.32:1)*(mobile?2.99:3.26)
  camera.position.set(v.x+sin(a)*d,adult?2.44:1.88,v.z+cos(a)*d)
  camera.lookAt(v.x,(adult?1.22:.94)-(h<615?.23:0),v.z)
- maja.root.visible=false;renderer.render(game,camera)
+ maja.root.visible=false;renderTalk()
  const next=()=>{plot=1;storyHeading();guide();reader.objective()}
  const finish=(invited)=>{completed.add(1);return panel('<small>Rasten · två perspektiv</small><h1 id="heading">'+(invited?'En ny inbjudan':'En stund i lugn och ro')+'</h1><p>'+(invited?'Leo väntade på Majas svar. Kim kommer att fråga hur rasten blev.':'Leo lyssnade när Maja ville ha en paus. Kim finns kvar och följer upp.')+'</p><p>Vad kunde Leo ha gjort för att få höra Majas svar från början?</p>',[['Prova ett annat slut',storyTalk],['Öva på att vänta med Pip',()=>learn(0)],['Till spelmenyn',home]])}
  const kimAnswers=how=>{
-   say('Kim · rastvärd',how==='ask'?'Ja, självklart. Vi går undan en stund. Vad skulle du vilja ha hjälp med?':'Tack för att du visade mig. Vi kan gå undan en stund. Vad skulle du vilja ha hjälp med?',[
-     ['”Jag vill prata med Leo.”',()=>say('Kim · rastvärd','Vi kan börja med att fråga vad Leo hörde. Jag stannar här och kollar hur det går efteråt.',[['Gå till Leo med Pip',next]])],
-     ['”Jag vill helst stanna här lite.”',()=>say('Kim · rastvärd','Det går bra. Vi kan sitta här tillsammans. Jag hjälper dig även om du inte vill prata med Leo.',[['Jag stannar hos Kim',()=>{completed.add(1);return panel('<small>Rasten · ett annat slut</small><h1 id="heading">Maja får ta sin tid</h1><p>Kim stannar kvar med Maja. De bestämmer att Kim ska möta henne även på nästa rast.</p><p>Hur märkte Maja att Kim lyssnade?</p>',[['Prova att prata med Leo',next],['Till spelmenyn',home]])}],['Nu vill jag träffa Leo',next]])]
+   say('Kim · rastvärd',how==='ask'?'Ja, jag lyssnar. Vad vill du göra nu?':'Tack för att du visade mig. Vad vill du göra nu?',[
+     ['”Jag vill prata med Leo.”',()=>say('Kim · rastvärd','Vi frågar vad Leo hörde. Jag kollar hur det gick sen.',[['Gå till Leo med Pip',next]])],
+     ['”Jag vill helst stanna här lite.”',()=>say('Kim · rastvärd','Vi sitter här tillsammans. Du behöver inte prata med Leo.',[['Jag stannar hos Kim',()=>{completed.add(1);return panel('<small>Rasten · ett annat slut</small><h1 id="heading">Maja får ta sin tid</h1><p>Kim stannar kvar med Maja. De bestämmer att Kim ska möta henne även på nästa rast.</p><p>Hur märkte Maja att Kim lyssnade?</p>',[['Prova att prata med Leo',next],['Till spelmenyn',home]])}],['Nu vill jag träffa Leo',next]])]
    ])
  }
- if(adult)return say('Kim · rastvärd','Hej Maja. Jag har tid. Vill du prata, eller är det lättare att visa mig något?',[
+ if(adult)return say('Kim · rastvärd','Hej Maja! Vill du prata eller visa mig en mening?',[
     ['”Kan jag prata med dig en stund?”',()=>kimAnswers('ask')],
     ['Visa en mening i spelet',()=>panel('<h1 id="heading">Majas mening</h1><p class="cardQuote">”Hej! Jag känner mig ensam i skolan. Kan du hjälpa mig att hitta någon att vara med?”</p><p>Bara Kim i berättelsen får se den. Ingenting skickas.</p>',[['Visa för Kim i spelet',()=>kimAnswers('card')],['Välj igen',storyTalk]],true)]
  ])
- const invite=()=>say('Leo','Jag trodde att du ville vara själv. Nästa gång ska jag vänta på ditt svar. Vill du leka nu?',[
+ const invite=()=>say('Leo','Förlåt att jag inte väntade på ditt svar. Vill du leka nu?',[
    ['”Ja, om jag också får välja lek.”',()=>say('Leo','Gärna! Vi väljer tillsammans. Jag väntar här.',[['Avsluta rasten',()=>finish(true)]])],
    ['”Inte just nu. Fråga mig gärna igen sen.”',()=>say('Leo','Okej. Tack för att du sa till. Vi ses efter lunchen!', [['Avsluta rasten',()=>finish(false)]])]
  ])
@@ -357,6 +371,7 @@ function storyTalk(){
 function close(){focus=null;if(mode==='coach')return home();guard.silence();player.root.visible=mode==='yard'||mode==='malin'||mode==='home';maja.root.visible=true;modal.close();hud.hidden=mode!=='malin'&&mode!=='yard'&&mode!=='story'&&mode!=='room';resetInput();document.activeElement?.blur()}
 // Keep the last question in memory if a child closes a conversation by mistake.
 // On return the mission sets up its camera again, then we show that same choice.
+let lastAnswer=null
 function panel(html,buttons,speech=false){
  const inConversation=speech&&(
   mode==='malin'||mode==='room'||
@@ -375,9 +390,13 @@ function panel(html,buttons,speech=false){
  let a=$('content');a.innerHTML=html
  for(let [i,[text,fn]] of buttons.entries()){
   let b=document.createElement('button');b.textContent=text;b.onclick=fn
-  // Quotation marks mean that the player says this aloud.
-  const said=/^Pip (?:säger|frågar) (”.*”)$/.exec(text)
-  if(said){b.textContent=said[1];b.dataset.read=text}
+  if(speech)b.onclick=e=>{
+   // Repeated taps in the same spot shouldn't answer the next question.
+   if(e.detail&&lastAnswer&&e.timeStamp-lastAnswer.time<280&&
+      Math.hypot(e.clientX-lastAnswer.x,e.clientY-lastAnswer.y)<28)return
+   lastAnswer=e.detail?{time:e.timeStamp,x:e.clientX,y:e.clientY}:null
+   fn()
+  }
   if(text.startsWith('”Kan jag prata med dig'))b.dataset.read='Säg '+text
   if(i===0&&(!speech||buttons.length===1))b.className='primary'
   a.append(b)
@@ -390,7 +409,10 @@ function panel(html,buttons,speech=false){
   audio();chime([659,880])
  }
  if(!modal.open)modal.showModal()
- a.querySelector(':scope > button').focus({preventScroll:true});a.scrollTop=0
+ // Begin on the speaker so Enter doesn't choose the first reply by accident.
+ const first=speech?$('heading'):a.querySelector(':scope > button')
+ if(speech)first.tabIndex=-1
+ first.focus({preventScroll:true});a.scrollTop=0
 }
 function guide(){
  close()
@@ -427,25 +449,30 @@ function help(){
  panel('<h1 id="heading">Så spelar du</h1><p>Spring med WASD, piltangenterna eller styrspaken. Hoppa med mellanslag eller pilknappen.</p><p>'+tip+'</p><p>Prova att gunga eller spring in i bollen för att sparka den!</p><small>Framsteg sparas bara under spelet</small>',[['Tillbaka',pause]])
 }
 $('pause').onclick=pause;$('steps').onclick=quests;$('quest').onclick=approach
-// The player is Pip everywhere except in Maja's story. Say so in every conversation.
+// Keep what the other person says separate from the player's possible replies.
 const say=(name,text,choices)=>{
- const me=mode==='story'?'Maja':'Pip',own=name===me||name.startsWith(me+' · ')
- const talks=choices.length>1&&choices.every(([line])=>line.includes('”'))
- panel((own?'<small class="you">Det här är du</small>':'')+'<h1 id="heading" data-who="'+name.split(' · ')[0]+'" data-me="'+me+'">'+name+'</h1><p>'+text+'</p>'+
-  (talks?'<div class="pickReply" data-read="Vad vill du säga?">Du är '+me+'. Vad säger du?</div>':''),choices,true)
+ const me=mode==='story'?'Maja':'Pip',who=name.split(' · ')[0]
+ const spoken=choices.every(([line])=>line.startsWith('”'))
+ const prompt=spoken?'Vad vill du säga?':'Vad vill du göra nu?'
+ const reply=choices.length>1?'<div class="pickReply" data-me="'+me+'" data-read="'+prompt+'">'+
+  '<span>Du är '+me+'</span>'+prompt+'</div>':''
+ panel('<h1 id="heading" data-who="'+who+'" data-me="'+me+'">'+name+'</h1><p class="line">'+text+'</p>'+reply,choices,true)
 }
 function meetMaja(){
- const decide=()=>say('Maja','Vet du vad? Jag vill gärna gunga. Kan vi göra det ihop?',[
+ const decide=()=>{
+  maja.pose(.5,'stand');renderTalk()
+  say('Maja','Vill du gunga med mig?',[
    ['”Ja! Jag tar den blå gungan.”',()=>{close();earn()}],
-   ['”Vill du sitta här en stund först?”',()=>say('Maja','Tack för att du frågar. Jag är redo nu. Vi kan ta det lugnt i början.',[['”Vi gungar i din takt.”',()=>{close();earn()}]])]
+   ['”Vill du sitta här en stund först?”',()=>say('Maja','Tack! Jag vill gunga nu. Lite försiktigt först.',[['”Vi gungar i din takt.”',()=>{close();earn()}]])]
+  ])
+ }
+ const story=()=>say('Maja','Jag frågade om någon ville gunga. Alla sprang iväg.',[
+   ['”Vad vill du göra nu?”',decide],
+   ['”Ska vi springa efter dem?”',()=>say('Maja','Jag vill helst vara här en stund. Kan du stanna hos mig?', [['”Ja, jag stannar. Vad vill du göra?”',decide]])]
  ])
- const story=()=>say('Maja','Jag frågade om någon ville gunga med mig, men alla sprang till planen. Jag blev så ledsen.',[
-   ['”Det låter ensamt. Vad vill du göra nu?”',decide],
-   ['”Ska vi gå till planen och fråga igen?”',()=>say('Maja','Jag vill helst vara här en stund. Kan du stanna hos mig?', [['”Ja, jag stannar. Vad vill du göra?”',decide]])]
- ])
- say('Maja','Hej Pip … jag trodde det skulle bli en rolig rast.',[
-  ['”Jag ser att du är ledsen. Vill du berätta?”',story],
-  ['”Ska vi försöka tänka på något roligt?”',()=>say('Maja','Kanske sen. Jag skulle vilja att någon lyssnade först.',[['”Jag lyssnar. Vad hände?”',story]])]
+ say('Maja','Hej Pip. Ingen ville gunga med mig.',[
+  ['”Vill du berätta vad som hände?”',story],
+  ['”Ska jag berätta en rolig historia?”',()=>say('Maja','Kanske sen. Kan du lyssna först?',[['”Jag lyssnar. Vad hände?”',story]])]
  ])
 }
 function meetLeo(){
@@ -455,13 +482,13 @@ function meetLeo(){
   panel(svg('star')+'<small>3 av 3 uppdrag · 100 XP</small><h1 id="heading">Vilken kompis!</h1><p>Du lyssnade på Maja, gungade med henne och bjöd med Leo. Nu har Pip fått kompismanteln!</p><p>Vem skulle du vilja bjuda med på nästa rast?</p>',[['Lek vidare med manteln',finish],['Öva på att hämta hjälp med Pip',()=>learn(2)],['Visa mina uppdrag',()=>{player.root.visible=true;quests()}]])
  }
 
- const ask=()=>say('Leo','Ja, gärna! Jag skulle vilja spela något där alla får röra bollen. Har du någon idé?',[
-   ['”Vi kan stå i en ring och passa till varandra.”',()=>say('Leo','Kul! Jag frågar Maja om hon vill vara med. Tack för att du frågade mig!', [['”Vi ses på planen!”',end]])],
-   ['”Vad brukar du själv gilla att leka?”',()=>say('Leo','Bollkull! Vi kan börja med att fråga Maja vad hon tycker.',[['”Jag följer med!”',end]])]
+ const ask=()=>say('Leo','Ja! Kan vi leka något där alla får bollen?',[
+   ['”Vi kan passa bollen i en ring.”',()=>say('Leo','Kul! Jag frågar om Maja vill vara med.', [['”Vi ses på planen!”',end]])],
+   ['”Vad vill du leka?”',()=>say('Leo','Bollkull! Ska vi fråga Maja?',[['”Jag följer med!”',end]])]
  ])
- say('Leo','Jag har stått här hela rasten. Det är svårt att gå fram när alla redan leker.',[
+ say('Leo','Alla leker redan. Jag vågar inte fråga om jag får vara med.',[
    ['”Vill du leka med mig och Maja?”',ask],
-   ['”Häng med, vi ska spela fotboll!”',()=>say('Leo','Jag vill gärna vara med, men får jag vara med och välja lek också?', [['”Absolut. Vad är du sugen på?”',ask]])]
+   ['”Häng med, vi ska spela fotboll!”',()=>say('Leo','Får jag också välja lek?', [['”Ja! Har du en idé?”',ask]])]
  ])
 }
 function talk(i){
@@ -474,7 +501,7 @@ function talk(i){
  player.root.visible=false
  camera.position.set(v.x+sin(a)*range,1.81,v.z+cos(a)*range)
  camera.lookAt(v.x,mobile?.99:h<540?.68:1.04,v.z)
- renderer.render(game,camera)
+ renderTalk()
 
  if(i===0&&stage===0)return meetMaja()
  if(i===1&&stage===2)return meetLeo()
@@ -869,7 +896,7 @@ function frame(now){
  let dt=clamp((now-last)/1000,0,.146);last=now
  if($('safe').open)return
  if(mode==='coach'){
-  t+=dt;tale.coach(t,w,h);renderer.render(game,camera);return
+  t+=dt;tale.coach(t,w,h);renderTalk();return
  }
  if(modal.open)return
  if(mode==='home'||mode==='movie'){

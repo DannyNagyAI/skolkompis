@@ -50,6 +50,7 @@ export function createReader($){
   if(b===toggle)return
   const txt=state==='playing'?'Pausa':state==='paused'?'Fortsätt':state==='error'?'Prova igen':b.dataset.label||'Lyssna'
   const icon=state==='playing'?pause:state==='paused'?play:speaker
+  if(words(b))b.setAttribute('aria-label',txt==='Lyssna'?'Lyssna på allt':txt)
   if(b.classList.contains('hearAnswer')){
    b.innerHTML=icon
    b.setAttribute('aria-label',(state==='playing'?'Pausa':'Lyssna på')+' svar '+b.dataset.number)
@@ -194,7 +195,12 @@ export function createReader($){
    bar.hidden=!bar.hidden
    options.setAttribute('aria-expanded',String(!bar.hidden))
   }
+  read.setAttribute('aria-label','Lyssna på allt')
   top.prepend(read,options)
+  if(speech&&['Pip','Maja','Leo','Noor','Lo','Ali','Liv','Malin','Kim'].includes(who)&&(heading.textContent===who||who==='Kim')){
+   top.prepend(heading)
+   top.classList.add('speaking')
+  }
   top.after(bar)
   const speed=bar.querySelector('.voiceRate'),auto=bar.querySelector('.voiceAuto')
   const all=()=>{

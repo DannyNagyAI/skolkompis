@@ -46,7 +46,14 @@ export function liteRenderer(canvas,state){
    let target=coach?p:movie?{x:-2.3,z:2}:goal||p
    if(!movie&&!inside&&!coach&&data.focus)target=data.focus
    k=movie?Math.min(h/5.5,w/9.8):Math.min(h/5.4,w/4.2)
-   x=w/2-target.x*k;y=h*(movie?.43:.405)-target.z*.8*k
+   const side=!movie&&data.sideTalk
+   const center=side?w/2-Math.min(w*.29,295):w/2
+   if(side)k=Math.min(h/3.3,center/1.62)
+   if(mode==='malin'&&tale.kim.root.position.z>2){
+    target={x:-3.74,z:2.19}
+    k=Math.min(k,(side?center:w/2)/1.82)
+   }
+   x=center-target.x*k;y=h*(movie?.43:side?.78:.405)-target.z*.8*k
   }
   c.fillStyle=inside?'#ffeed9':'#79c996';c.fillRect(0,0,w,h)
   const im=inside?images.room:images.yard

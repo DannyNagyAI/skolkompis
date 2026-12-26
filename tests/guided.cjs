@@ -27,7 +27,10 @@ const assert=require('node:assert/strict')
    },[sel,below])
    await page.touchscreen.tap(x,y)
   }
-  const choose=(i=1)=>tap('#content > button:nth-of-type('+i+')')
+  const choose=async(i=1)=>{
+   await page.waitForTimeout(290)
+   await tap('#content > button:nth-of-type('+i+')')
+  }
   const heading=async text=>assert.equal(await page.locator('#heading').innerText({timeout:2000}),text)
   const go=async(sel='#quest',below=0)=>{await tap(sel,below);await tick(25)}
   const size=async(width,height)=>{

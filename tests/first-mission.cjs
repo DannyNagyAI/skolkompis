@@ -19,9 +19,14 @@ const assert=require('node:assert/strict')
   await page.addInitScript(()=>{
    window.requestAnimationFrame=cb=>{window.frameStep=cb;return 1}
    const AudioEl=window.Audio
-   window.Audio=function(){window.player=new AudioEl();return window.player}
+   window.Audio=function(){
+    const a=window.player=new AudioEl()
+    // On a software GPU, a screenshot can take longer than the entire clip.
+    a.addEventListener('timeupdate',()=>{if(a.currentTime>0)window.heardIntro=true})
+    return a
+   }
   })
-  await page.goto((process.env.PIP_URL||'http://127.0.0.1:3000/')+'?mode='+mode)
+  await page.goto((process.env.PIP_URL||'http://127.0.0.1:3000/')+'?mode='+mode,{timeout:90000})
   await page.waitForFunction(()=>!document.getElementById('cover').hidden,null,{polling:100})
   await page.evaluate(()=>document.fonts.ready)
   const tick=(n=1)=>page.evaluate(n=>{
@@ -34,25 +39,39 @@ const assert=require('node:assert/strict')
    assert(box,sel)
    await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
   }
-  const choose=i=>tap('#content > button:nth-of-type('+i+')')
+  const choose=async i=>{
+   await page.waitForTimeout(290)
+   await tap('#content > button:nth-of-type('+i+')')
+  }
   const heading=async text=>assert.equal(await page.locator('#heading').innerText({timeout:2500}),text)
   await shot('home')
   await tap('#playNow');await tick()
+  await page.waitForFunction(()=>window.heardIntro,null,{polling:70,timeout:10000})
   await shot('yard')
-  await page.waitForFunction(()=>!player.paused&&player.currentTime>0,null,{polling:70,timeout:6000})
   const m=await page.locator('#mark').boundingBox()
   assert(m)
   // Tap the character beneath the floating icon, outside the marker hit box.
   await page.touchscreen.tap(m.x+m.width/2,m.y+m.height+46)
   await tick(12);await shot('talk');await heading('Malin')
   assert.equal(await page.locator('#content>button').count(),2)
+  await page.keyboard.press('Enter')
+  assert.match(await page.locator('#content .line').innerText(),/Jag vill inte gå tillbaka/)
+  assert.equal(await page.locator('.pickReply').getAttribute('data-me'),'Pip')
   assert.equal(await page.locator('.voiceAuto').isVisible(),false)
   await tap('.hearAnswer[data-number="2"]');await heading('Malin')
-  await choose(2);await choose(1);await choose(1);await choose(1)
-  await tick(26);await heading('Pip')
-  await choose(1);await heading('Kim · rastvärd')
+  // Two consecutive taps in one spot should only pick one reply.
+  await page.evaluate(()=>{
+   const tap=()=>document.querySelector('#content>button:last-of-type').dispatchEvent(
+    new MouseEvent('click',{bubbles:true,detail:1,clientX:108,clientY:590}))
+   tap();tap()
+  })
+  assert.match(await page.locator('#content .line').innerText(),/Jag vill helst vara kvar/)
+  await choose(1);await choose(1);await choose(1)
+  await tick(26);await heading('Kim · rastvärd')
+  await choose(mode==='lite'?2:1);await heading('Kim · rastvärd')
+  assert.equal(await page.locator('#content>button').first().innerText(),'Följ med Kim till bänken')
   await choose(1);await tick(28);await heading('Kim · rastvärd')
-  await choose(1);await choose(1);await choose(1);await heading('En vuxen tar över')
+  await choose(1);await choose(1);await heading('En vuxen tar över')
   await choose(3);await tick()
   for(const [width,height] of [[320,568],[667,375],[1100,735]]){
    await page.setViewportSize({width,height})

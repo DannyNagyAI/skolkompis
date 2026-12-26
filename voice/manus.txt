@@ -28,25 +28,25 @@ Vem kan du hämta på din skola? Om den första vuxna inte lyssnar, gå till en 
 Jag vill veta mer om Bris
 Avsluta uppdraget
 Vänta på svaret
-Jag ropade ”Häng med!” till Lo och sprang iväg. Oj! Jag glömde att vänta. Nu går jag tillbaka. Vad kan jag säga?
-”Vill du vara med, Lo?” Sedan väntar jag.
+Jag sprang iväg innan Lo hann svara! Vad kan jag säga nu?
+”Vill du vara med, Lo?”
 ”Kom igen, alla andra är redan där!”
-Nu skyndade jag på Lo igen. Jag vill ju ge plats för både ja och nej. Vi testar en gång till!
-Lo svarade ”Jag tittar gärna på.” Då sa jag ”Okej, du får stå här med mig.”
+Nu fick Lo bråttom igen. Hur kan jag ge Lo tid?
+Jag väntade. Lo ville titta på. Nu står vi här ihop!
 Fråga en kompis om hen vill vara med. Stanna kvar och lyssna på svaret.
 Gör om och gör rätt
-Jag ritade en mustasch på Alis robot utan att fråga. Han blev ledsen. Jag önskar att jag kunde sudda ut det. Vad kan jag göra?
+Jag ritade på Alis robot utan att fråga. Nu är han ledsen.
 ”Men roboten blev ju roligare!”
-”Förlåt. Jag skulle ha frågat. Kan jag hjälpa dig att fixa bilden?”
-Jag tyckte det var kul. Det gjorde inte Ali. Jag kan ta ansvar för det jag gjorde.
-Ali ville rita om roboten själv. Jag hämtade ett nytt papper åt honom och lät hans teckning vara.
+”Förlåt. Vill du ha hjälp att sudda?”
+Ali tyckte inte det var kul. Hur kan jag göra det bra igen?
+Ali ville rita själv. Jag hämtade ett nytt papper åt honom.
 Fråga innan du ändrar någon annans bygge, bild eller lek. Ett nej är okej.
 Ta hjälp av en vuxen
-Noor blir retad om och om igen. Jag vill hjälpa utan att någon blir rädd. Vad kan jag göra?
+Några retar Noor varje rast. Vad kan jag göra?
 Jag måste lösa allt själv.
 Jag berättar för en vuxen jag litar på.
-Det är för mycket för ett barn att bära själv. Vuxna har ansvar för att det blir tryggt.
-Jag sa till Kim ”Noor blir retad. Kan du hjälpa till?” Kim tackade mig och tog hand om det.
+Du behöver inte lösa det själv. En vuxen ska hjälpa till.
+Jag berättade för Kim. Nu hjälper Kim Noor.
 Tänk på en vuxen du kan gå till. Om den första inte lyssnar, berätta för en annan.
 Pips knep
 Prova utanför spelet
@@ -100,31 +100,31 @@ Titta runt i klassrummet
 Prova en annan lösning
 Titta! Bilden hänger på tavlan.
 Noor
-Jag ritade mitt äppelträd. Liv började måla på det utan att fråga. Jag ville att det skulle vara kvar.
-Pip säger ”Du vill behålla trädet. Jag ska lyssna på Liv också.”
+Liv målade på mitt träd utan att fråga. Jag vill ha kvar det!
+”Jag förstår. Nu vill jag höra Liv.”
 Sluta, Liv! Du förstör ju min teckning!
-Pip säger ”Paus! Lägg ner pennorna en stund. Vad hände?”
-Pip frågar ”Ska vi ta ett nytt papper?”
-En ny sida kanske hjälper. Men vi vet inte vad Noor vill än. Vi frågar först.
+”Vänta lite. Vad hände?”
+”Ska vi ta ett nytt papper?”
+Jag vet ju inte vad Noor vill än.
 Vad hände, Noor?
 Liv
-Det är ju vår bild! Jag ville också få rita. Det finns ingen plats för min regnbåge.
-”Du vill få plats. Var skulle en regnbåge passa?”
-Kanske på den tomma delen? Jag kan ju fråga Noor innan jag ritar.
+Jag vill också rita! Min regnbåge får inte plats.
+Var skulle regnbågen få plats?
+Bredvid trädet! Jag ska fråga Noor först.
 Gå till teckningen
-”Ska vi dra ett streck mellan era halvor?”
-Fast vi ville ju rita ihop. Jag vill fråga vad Noor tycker först.
-Noor ville ha kvar trädet. Liv frågade om hon fick rita en regnbåge bredvid. Noor sa ja!
-Läraren hjälpte båda att prata till punkt. De kom överens om att låta trädet stå och rita en regnbåge tillsammans.
+Ska ni dela på pappret?
+Vi vill ju rita ihop. Vad tycker Noor?
+Liv frågade först. Noor sa ja till en regnbåge bredvid trädet!
+Kim lyssnade på båda. Nu får både trädet och regnbågen plats.
 Noor och Liv
 Läraren Kim
 Låt Liv rita regnbågen
 Rita tillsammans
-Noor vill behålla trädet och Liv vill också rita. Hur kan vi hjälpa båda?
-Fråga om en regnbåge får plats bredvid trädet.
-Be en lärare hjälpa dem att prata klart.
-Måla över trädet så att Liv får plats.
-Vänta! Noor sa ju att trädet var viktigt. Vi kan fråga innan vi ändrar någon annans bild.
+Hur får både trädet och regnbågen plats?
+Fråga Noor om Liv får rita bredvid.
+Be läraren hjälpa till.
+Måla över trädet.
+Då försvinner Noors träd. Vad kan vi göra i stället?
 Prova igen
 Lyssna och hämta en vuxen
 Rasten med Pip
@@ -135,7 +135,7 @@ Lek på skolgården
 Gunga och bjud med en kompis
 Solskolan
 Pip · du spelar Maja
-Jag trodde först att du ville vara själv. Nu förstår jag. Vill du gå till rastvärden Kim? Jag följer med. Du kan prata eller visa en mening.
+Maja, ska vi gå till Kim? Jag följer med dig.
 Gå till Kim med Pip
 Visa rasten för klassen
 Hämta affisch och lärarkort
@@ -164,13 +164,13 @@ Leo lyssnade när Maja ville ha en paus. Kim finns kvar och följer upp.
 Vad kunde Leo ha gjort för att få höra Majas svar från början?
 Prova ett annat slut
 Öva på att vänta med Pip
-Ja, självklart. Vi går undan en stund. Vad skulle du vilja ha hjälp med?
-Tack för att du visade mig. Vi kan gå undan en stund. Vad skulle du vilja ha hjälp med?
+Ja, jag lyssnar. Vad vill du göra nu?
+Tack för att du visade mig. Vad vill du göra nu?
 Jag vill prata med Leo.
-Vi kan börja med att fråga vad Leo hörde. Jag stannar här och kollar hur det går efteråt.
+Vi frågar vad Leo hörde. Jag kollar hur det gick sen.
 Gå till Leo med Pip
 Jag vill helst stanna här lite.
-Det går bra. Vi kan sitta här tillsammans. Jag hjälper dig även om du inte vill prata med Leo.
+Vi sitter här tillsammans. Du behöver inte prata med Leo.
 Jag stannar hos Kim
 Rasten · ett annat slut
 Maja får ta sin tid
@@ -178,7 +178,7 @@ Kim stannar kvar med Maja. De bestämmer att Kim ska möta henne även på näst
 Hur märkte Maja att Kim lyssnade?
 Prova att prata med Leo
 Nu vill jag träffa Leo
-Hej Maja. Jag har tid. Vill du prata, eller är det lättare att visa mig något?
+Hej Maja! Vill du prata eller visa mig en mening?
 Säg ”Kan jag prata med dig en stund?”
 Visa en mening i spelet
 Majas mening
@@ -186,7 +186,7 @@ Majas mening
 Bara Kim i berättelsen får se den. Ingenting skickas.
 Visa för Kim i spelet
 Välj igen
-Jag trodde att du ville vara själv. Nästa gång ska jag vänta på ditt svar. Vill du leka nu?
+Förlåt att jag inte väntade på ditt svar. Vill du leka nu?
 Ja, om jag också får välja lek.
 Gärna! Vi väljer tillsammans. Jag väntar här.
 Avsluta rasten
@@ -220,20 +220,20 @@ Spring med WASD, piltangenterna eller styrspaken. Hoppa med mellanslag eller pil
 Dra i bilden för att titta runt. Tryck på ett utropstecken för att springa dit. När du står nära någon kan du trycka på knappen som dyker upp eller på E.
 Prova att gunga eller spring in i bollen för att sparka den!
 Framsteg sparas bara under spelet
-Vet du vad? Jag vill gärna gunga. Kan vi göra det ihop?
+Vill du gunga med mig?
 Ja! Jag tar den blå gungan.
 Vill du sitta här en stund först?
-Tack för att du frågar. Jag är redo nu. Vi kan ta det lugnt i början.
+Tack! Jag vill gunga nu. Lite försiktigt först.
 Vi gungar i din takt.
-Jag frågade om någon ville gunga med mig, men alla sprang till planen. Jag blev så ledsen.
-Det låter ensamt. Vad vill du göra nu?
-Ska vi gå till planen och fråga igen?
+Jag frågade om någon ville gunga. Alla sprang iväg.
+Vad vill du göra nu?
+Ska vi springa efter dem?
 Jag vill helst vara här en stund. Kan du stanna hos mig?
 Ja, jag stannar. Vad vill du göra?
-Hej Pip … jag trodde det skulle bli en rolig rast.
-Jag ser att du är ledsen. Vill du berätta?
-Ska vi försöka tänka på något roligt?
-Kanske sen. Jag skulle vilja att någon lyssnade först.
+Hej Pip. Ingen ville gunga med mig.
+Vill du berätta vad som hände?
+Ska jag berätta en rolig historia?
+Kanske sen. Kan du lyssna först?
 Jag lyssnar. Vad hände?
 Vilken kompis!
 Du lyssnade på Maja, gungade med henne och bjöd med Leo. Nu har Pip fått kompismanteln!
@@ -241,18 +241,18 @@ Vem skulle du vilja bjuda med på nästa rast?
 Lek vidare med manteln
 Öva på att hämta hjälp med Pip
 Visa mina uppdrag
-Ja, gärna! Jag skulle vilja spela något där alla får röra bollen. Har du någon idé?
-Vi kan stå i en ring och passa till varandra.
-Kul! Jag frågar Maja om hon vill vara med. Tack för att du frågade mig!
+Ja! Kan vi leka något där alla får bollen?
+Vi kan passa bollen i en ring.
+Kul! Jag frågar om Maja vill vara med.
 Vi ses på planen!
-Vad brukar du själv gilla att leka?
-Bollkull! Vi kan börja med att fråga Maja vad hon tycker.
+Vad vill du leka?
+Bollkull! Ska vi fråga Maja?
 Jag följer med!
-Jag har stått här hela rasten. Det är svårt att gå fram när alla redan leker.
+Alla leker redan. Jag vågar inte fråga om jag får vara med.
 Vill du leka med mig och Maja?
 Häng med, vi ska spela fotboll!
-Jag vill gärna vara med, men får jag vara med och välja lek också?
-Absolut. Vad är du sugen på?
+Får jag också välja lek?
+Ja! Har du en idé?
 Tack för att du lyssnade, Pip! Ska vi passa bollen?
 Jag sitter på den gröna gungan. Den blå är ledig!
 Jag är glad att du frågade!

@@ -10,7 +10,7 @@ const fleece=paint(512,512,c=>{
  }
 })
 function plush(color){
- let m=new T.MeshStandardMaterial({color,map:fleece,bumpMap:fleece,bumpScale:.0018,roughness:1})
+ let m=new T.MeshStandardMaterial({color,map:fleece,bumpMap:fleece,bumpScale:.0036,roughness:1})
  m.onBeforeCompile=s=>{
   s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>', `
    float edge = pow(1.0-max(0.0,dot(normal,normalize(vViewPosition))),2.1);
@@ -85,7 +85,7 @@ const styles=[
 export function child(parent,id){
  const [skin,hair,shirt,pants,extra]=styles[id]
  const root=group(parent),torso=group(root,0,.64,0),coat=group(torso)
- const head=group(torso,0,.795,.015),face=group(head),arms=[],legs=[],tears=[],eyes=[]
+ const head=group(torso,0,.795,.015),face=group(head),arms=[],legs=[],tears=[],eyes=[],brows=[]
  box(coat,shirt,0,.254,0,.543,.594,.39,.148)
  cyl(coat,skin,0,.568,0,.115,.115,.153)
  egg(coat,white,0,.53,.024,.18,.05,.148)
@@ -125,7 +125,11 @@ export function child(parent,id){
   }
   egg(face,0xf48273,s*.264,-.118,.274,.062,.038,.024).rotation.y=s*.69
   let eye=group(head,s*.146,-.022,.355);eyes.push(eye)
-  egg(eye,ink,0,0,0,.038,.053,.025)
+  egg(eye,ink,0,0,0,.041,.056,.026)
+  const brow=group(head,s*.146,.071,.351)
+  brow.rotation.order='YXZ';brow.rotation.y=s*.37
+  egg(brow,hair,0,0,0,.057,.013,.012,12)
+  brows.push(brow)
   egg(eye,glint,-.012,.018,.023,.011)
   let tear=egg(head,0x54ddff,s*.152,-.102,.356,.033,.071,.036);tears.push(tear)
   let arm=group(torso,.302*s,.448,0);arms.push(arm)
@@ -149,9 +153,11 @@ export function child(parent,id){
    torso.position.y=.64+(run?.07*Math.abs(f):sin(t*3)*.016)
    for(let i=0;i<2;i++){
      let s=i?1:-1,a=arms[i],l=legs[i]
-     eyes[i].scale.y=crying?.28:t%4.3>4.16?.08:1
+     eyes[i].scale.y=crying?.52:t%4.3>4.16?.08:1
+     brows[i].rotation.z=s*(crying||mood==='upset'?-.39:.08)
+     brows[i].position.y=crying?.05:.071
      tears[i].visible=crying
-     if(crying)tears[i].position.y=-.09-(t*1.35+.5*i)%1*.244
+     if(crying)tears[i].position.y=-.105-(t*1.35+.5*i)%1*.135
      l.rotation.x=sit?-1.31:run?s*.62*f:0
      a.rotation.order='ZXY'
      a.rotation.z=crying?s*(.1+.03*sin(t*6)):sit?s*.41:wave&&i?s*(2.34+.31*sin(t*9)):s*(.22+.055*sin(t*3))
